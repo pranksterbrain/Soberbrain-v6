@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Evolução · Soberbrain</title>
+    <link rel="stylesheet" href="/css/core/base.css" />
+    <link rel="stylesheet" href="/css/core/layout.css" />
+    <link rel="stylesheet" href="/css/components/controls.css" />
+
+    
+  <link rel="stylesheet" href="/css/components/records.css">
+<link rel="stylesheet" href="/css/pages/calendario.css">
+</head>
+  <body>
+<a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+
+    <div class="shell">
+      <header class="sidebar" id="sidebar"></header>
+      <main id="main-content" class="main">
+        <header class="top" id="top"></header>
+        <section class="hero">
+          <div>
+            <span class="eyebrow">Evolução</span>
+            <h1>Olhe para o caminho.</h1>
+            <p>
+              Veja seus registros ao longo do tempo, sem transformar seus
+              sentimentos em notas de desempenho.
+            </p>
+          </div>
+          <div class="art">
+            <img
+              class="karen"
+              src="/assets/karen/calendario.webp"
+              alt="Karen acompanhando gráficos e calendário"
+            />
+          </div>
+        </section>
+        <div class="grid section-head calendar-layout">
+          <section class="card">
+            <div class="spread">
+              <button class="icon-btn" id="prev" aria-label="Mês anterior">
+                ‹
+              </button>
+              <h2 id="month" aria-live="polite">Calendário</h2>
+              <button class="icon-btn" id="next" aria-label="Próximo mês">
+                ›
+              </button>
+            </div>
+            <div class="row calendar-toolbar"><button class="btn ghost sm" type="button" id="go-today">Hoje</button><p class="notice"><strong id="month-days">—</strong> dia(s) com registros</p></div>
+            <div class="calendar" id="calendar" aria-label="Dias do mês"></div>
+            <p class="notice">A cor do dia representa o último humor registrado.</p>
+          </section>
+          <section class="card">
+            <div class="calendar-panel-heading">
+              <h2 id="day-title">Registros do dia</h2>
+              <button type="button" class="calendar-favorite-btn" id="favorite-day"
+                aria-pressed="false" aria-label="Favoritar dia" disabled>
+                <svg class="icon calendar-star" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m12 3 2.78 5.64 6.22.9-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.93 1.06-6.2L3 9.54l6.22-.9L12 3Z" />
+                </svg>
+                <span id="favorite-label">Favoritar</span>
+              </button>
+            </div>
+            <p class="notice" id="day-summary" aria-live="polite"></p>
+            <div id="day-records" aria-label="Registros do dia selecionado"></div>
+          </section>
+          <section class="card">
+            <h2>Humores registrados no mês</h2>
+            <div class="stack quick" id="mood-chart"></div>
+          </section>
+          <section class="card">
+            <h2>Frequência de consumo relatado</h2>
+            <div class="stack quick" id="use-chart"></div>
+            <p class="notice">Dados observados, sem interpretação clínica.</p>
+          </section>
+          <section class="card">
+            <h2>Atividades e situações no mês</h2>
+            <p class="notice">Dias distintos por atividade registrada.</p>
+            <div class="stack quick" id="activity-chart"></div>
+          </section>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+      </main>
+      <footer class="footer" id="footer"></footer>
+    </div>
+    <dialog class="dialog calendar-confirm" id="delete-dialog"
+      aria-labelledby="delete-title" aria-describedby="delete-description">
+      <div class="calendar-confirm-heading">
+        <span class="calendar-confirm-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14" /></svg>
+        </span>
+        <div>
+          <span class="eyebrow">Atenção</span>
+          <h2 id="delete-title">Excluir registro?</h2>
+        </div>
+      </div>
+      <p id="delete-description"></p>
+      <p class="notice">Os outros registros do dia serão mantidos. O progresso atual das metas será recalculado.</p>
+      <p class="error" id="delete-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="cancel-delete" autofocus>Cancelar</button>
+        <button type="button" class="btn danger" id="confirm-delete">Excluir registro</button>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script type="module" src="/js/pages/calendario.js"></script>
+  </body>
+</html>

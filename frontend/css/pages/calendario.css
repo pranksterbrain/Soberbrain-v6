@@ -1,0 +1,442 @@
+/* ==================================================
+   3. ESTRUTURA DO CALENDÁRIO
+   ================================================== */
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+
+  margin-top: 15px;
+}
+
+#calendar > small {
+  text-align: center;
+}
+
+#calendar .day {
+    min-width: 0;
+    min-height: 78px;
+    padding: 6px 2px;
+    border: 2px solid var(--linha-calendario);
+    border-radius: 12px;
+    background: var(--fundo-calendario);
+    color: var(--tinta);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+    transition: background 0.18s, border-color 0.18s;
+}
+
+#calendar .day:not(:disabled):hover {
+    background: var(--suave);
+}
+
+#calendar .day:disabled {
+    border: 2px solid transparent;
+    background: transparent;
+    pointer-events: none;
+}
+
+#calendar .day small {
+    display: block;
+    font-size: 0.7rem;
+}
+
+#calendar .calendar-mood {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.calendar-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+}
+
+.calendar-layout > .card {
+    min-width: 0;
+}
+
+.calendar-toolbar {
+    justify-content: space-between;
+    margin-top: 14px;
+}
+
+#month {
+    text-align: center;
+    text-transform: capitalize;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+}
+
+/* ==================================================
+   4. CORES DINÂMICAS DAS EMOÇÕES
+   ================================================== */
+
+/* Muito bem */
+
+#calendar .day[data-mood="1"],
+.calendar-legend [data-mood="1"],
+#mood-chart .chart-row:nth-child(1) {
+    --mood-background: var(--humor-muito-bem);
+}
+
+/* Bem */
+
+#calendar .day[data-mood="2"],
+.calendar-legend [data-mood="2"],
+#mood-chart .chart-row:nth-child(2) {
+    --mood-background: var(--humor-bem);
+}
+
+/* Neutro */
+
+#calendar .day[data-mood="3"],
+.calendar-legend [data-mood="3"],
+#mood-chart .chart-row:nth-child(3) {
+    --mood-background: var(--humor-neutro);
+}
+
+/* Mal */
+
+#calendar .day[data-mood="4"],
+.calendar-legend [data-mood="4"],
+#mood-chart .chart-row:nth-child(4) {
+    --mood-background: var(--humor-mal);
+}
+
+/* Muito mal */
+
+#calendar .day[data-mood="5"],
+.calendar-legend [data-mood="5"],
+#mood-chart .chart-row:nth-child(5) {
+    --mood-background: var(--humor-muito-mal);
+}
+
+/* A cor é a mesma família do asset; escurecida somente para leitura. */
+#calendar .day[data-mood] {
+    border-color: var(--mood-background);
+    --mood-ink: color-mix(in srgb, var(--mood-background) 48%, var(--tinta));
+}
+
+#calendar .day[data-mood] .day-number {
+    color: var(--mood-ink, var(--tinta));
+    font-weight: 700;
+}
+
+/* ==================================================
+   5. ESTADOS DO CALENDÁRIO
+   ================================================== */
+
+/* Seleção não muda nem substitui a borda natural da emoção. */
+#calendar .day.mark:not(.is-today) {
+    outline: 2px solid var(--foco);
+    outline-offset: 2px;
+}
+
+#calendar .day.is-today {
+    border-color: var(--tinta);
+    background: var(--suave);
+    font-weight: 700;
+}
+
+/* O dia atual registrado segue a cor do humor, com preenchimento suave. */
+#calendar .day.is-today[data-mood] {
+    border-color: var(--mood-background);
+    background: color-mix(in srgb, var(--mood-background) 24%, var(--papel));
+}
+
+#calendar .day.is-today.mark:not(:focus-visible) {
+    outline: none;
+}
+
+/* ==================================================
+   6. LEGENDA DO CALENDÁRIO
+   ================================================== */
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  margin-top: 16px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  font-size: 0.75rem;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+
+  border: 1px solid var(--linha);
+  border-radius: 4px;
+  background: var(--mood-background, var(--humor-sem-registro));
+}
+
+.calendar-legend [data-mood] .legend-color {
+  background-color: var(--mood-background);
+}
+
+/* ==================================================
+   7. REGISTROS DO DIA SELECIONADO
+   ================================================== */
+
+#day-records .record-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#day-records .record-mood {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* ==================================================
+   7.1. AÇÕES DO DIA — FAVORITAR, EDITAR E EXCLUIR
+   ================================================== */
+
+.calendar-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.calendar-panel-heading h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.calendar-favorite-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 11px;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  background: var(--papel);
+  color: var(--secundario);
+  font-size: 0.83rem;
+  font-weight: 600;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+
+.calendar-favorite-btn:hover:not(:disabled),
+.calendar-favorite-btn[aria-pressed="true"] {
+  color: var(--favorito);
+  background: var(--favorito-suave);
+  border-color: var(--favorito);
+}
+
+.calendar-favorite-btn .calendar-star {
+  width: 18px;
+  height: 18px;
+}
+
+.calendar-favorite-btn[aria-pressed="true"] .calendar-star,
+.calendar-favorite-marker .calendar-star {
+  fill: currentColor;
+}
+
+/* Estrela da data: contorno na mesma cor do número, sem alterar o botão. */
+#calendar .calendar-favorite-marker .calendar-star {
+  fill: none;
+  stroke: var(--mood-ink, var(--tinta));
+}
+
+#day-summary {
+  margin-top: 8px;
+}
+
+#calendar .calendar-day-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  max-width: 100%;
+}
+
+.calendar-favorite-marker {
+  display: inline-flex;
+  color: var(--favorito);
+  flex: none;
+}
+
+.calendar-favorite-marker .calendar-star {
+  width: 12px;
+  height: 12px;
+}
+
+/* Ações individuais: cada botão atua apenas no respectivo registro. */
+
+#day-records .calendar-record-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#day-records .calendar-record-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+}
+
+#day-records .calendar-record-actions .icon-btn {
+  width: 36px;
+  height: 36px;
+  color: var(--secundario);
+  transition: background-color .18s, color .18s;
+}
+
+#day-records .calendar-record-actions .icon-btn .icon {
+  width: 17px;
+  height: 17px;
+}
+
+#day-records .calendar-record-actions .calendar-delete {
+  color: var(--erro);
+}
+
+#day-records .calendar-record-actions .calendar-delete:hover:not(:disabled) {
+  background: var(--erro-suave);
+}
+
+/* Mantém um indicador de foco distinto das bordas de humor. */
+
+#calendar .day:focus-visible {
+  outline: 2px solid var(--foco-visivel);
+  outline-offset: 2px;
+}
+
+/* ==================================================
+   7.2. CONFIRMAÇÃO DE EXCLUSÃO
+   ================================================== */
+
+.calendar-confirm {
+  width: min(420px, calc(100% - 32px));
+  color: var(--tinta);
+}
+
+.calendar-confirm-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.calendar-confirm-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  color: var(--erro);
+  background: var(--erro-suave);
+  border-radius: 14px;
+}
+
+.calendar-confirm > p {
+  margin: 10px 0;
+}
+
+.calendar-confirm .actions {
+  margin-top: 20px;
+}
+
+.calendar-confirm .btn.danger {
+  background: var(--erro);
+  border-color: var(--erro);
+  color: var(--papel);
+}
+
+.calendar-confirm .btn.danger:hover:not(:disabled) {
+  background: var(--escuro);
+  border-color: var(--escuro);
+}
+
+/* ==================================================
+   8. ESTATÍSTICAS E GRÁFICOS
+   ================================================== */
+
+.chart-row {
+  display: grid;
+  grid-template-columns: minmax(86px, 1fr) minmax(50px, 1.4fr) 26px;
+  gap: 8px;
+  align-items: center;
+
+  font-size: 0.83rem;
+}
+
+.chart-row progress {
+  width: 100%;
+  accent-color: var(--grafico-verde);
+}
+
+/* Cores correspondentes aos assets no gráfico mensal */
+
+#mood-chart .chart-row progress {
+  accent-color: var(--mood-background);
+}
+
+#mood-chart .chart-row progress::-webkit-progress-value {
+  background-color: var(--mood-background);
+}
+
+#mood-chart .chart-row progress::-moz-progress-bar {
+  background-color: var(--mood-background);
+}
+
+
+/* 9. ESTATÍSTICAS COMPLEMENTARES E RESPONSIVIDADE */
+.activity-chart-row span:first-child {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 850px) {
+    .calendar-layout {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 550px) {
+    #calendar .day {
+        min-height: 59px;
+        padding: 4px 1px;
+        border-radius: 8px;
+    }
+    #calendar .calendar-mood {
+        width: 22px;
+        height: 22px;
+    }
+    #calendar .calendar-day-top {
+        gap: 1px;
+        flex-wrap: nowrap;
+    }
+    #calendar .calendar-favorite-marker .calendar-star {
+        width: 10px;
+        height: 10px;
+    }
+    #calendar .day small {
+        font-size: 0.62rem;
+    }
+    .calendar {
+        gap: 4px;
+    }
+}

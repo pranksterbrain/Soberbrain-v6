@@ -1,0 +1,523 @@
+.metas-page .hero .karen {
+     width: 100%;
+     height: clamp(250px, 35vw, 450px);
+ 
+     object-fit: contain;
+ }
+
+/* ========================================
+   1. VISÃO GERAL DAS METAS
+======================================== */
+
+.meta-overview {
+     margin-top: 17px;
+ 
+     display: grid;
+     grid-template-columns: repeat(3, minmax(0, 1fr));
+     gap: 12px;
+ }
+ 
+ 
+ /* Indicadores individuais */
+ 
+ .metric {
+     padding: 15px 18px;
+ 
+     display: grid;
+     gap: 4px;
+ 
+     background: var(--papel);
+     border: 1px solid var(--linha);
+     border-radius: 16px;
+ }
+ 
+ .metric strong {
+     font-size: 1.75rem;
+     letter-spacing: -0.05em;
+ }
+ 
+ .metric span {
+     font-size: 0.81rem;
+     color: var(--secundario);
+ }
+ 
+ 
+ /* ========================================
+    2. ESTRUTURA PRINCIPAL
+ ======================================== */
+ 
+ .metas-layout {
+     display: grid;
+     grid-template-columns: minmax(0, 1.8fr) minmax(235px, 1fr);
+     align-items: start;
+     gap: 18px;
+ }
+ 
+ .lista-metas {
+     display: grid;
+     gap: 15px;
+ }
+ 
+ .side-panel {
+     display: grid;
+     gap: 14px;
+ }
+ 
+ .section-head .tabs {
+     margin-top: 12px;
+ }
+ 
+ 
+ /* ========================================
+    3. CARTÕES DE METAS
+ ======================================== */
+ 
+ .item-meta {
+     position: relative;
+ 
+     display: grid;
+     gap: 17px;
+ 
+     overflow: hidden;
+ 
+     animation: appear 0.32s ease both;
+ }
+ 
+ 
+ /* Título e identificação */
+ 
+ .item-meta .goal-title {
+     min-width: 0;
+ 
+     display: flex;
+     align-items: center;
+     gap: 12px;
+ }
+ 
+ .goal-title h3 {
+     overflow-wrap: anywhere;
+ }
+ 
+ .item-meta .goal-type {
+     margin-top: 3px;
+ 
+     font-size: 0.78rem;
+     color: var(--secundario);
+ }
+ 
+ 
+ /* Ícone da meta */
+ 
+ .goal-icon {
+     width: 49px;
+     height: 49px;
+ 
+     display: grid;
+     place-items: center;
+     flex: none;
+ 
+     background: var(--suave);
+     border-radius: 15px;
+ }
+ 
+ .goal-icon svg {
+     width: 26px;
+     height: 26px;
+ }
+ 
+ 
+ /* Rodapé do cartão */
+ 
+ .goal-bottom {
+     padding-top: 12px;
+ 
+     border-top: 1px solid var(--linha);
+ }
+ 
+ 
+ /* ========================================
+    4. ESTADOS DAS METAS
+ ======================================== */
+ 
+ /* Estado padrão */
+ 
+ .goal-state {
+     display: inline-block;
+     padding: 5px 9px;
+ 
+     background: var(--meta-fundo);
+     border-radius: 7px;
+ 
+     font-size: 0.76rem;
+     font-weight: 650;
+     color: var(--meta-tinta);
+ }
+ 
+ 
+ /* Meta concluída */
+ 
+ .goal-state.done {
+     background: var(--verde-suave);
+     color: var(--verde);
+ }
+ 
+ 
+ /* Estado de atenção */
+ 
+ .goal-state.warn {
+     background: var(--meta-atencao-fundo);
+     color: var(--meta-atencao-tinta);
+ }
+ 
+ 
+ /* ========================================
+    5. INDICADORES DE PROGRESSO
+ ======================================== */
+ 
+ .progress-number {
+     font-size: 2.3rem;
+     font-weight: 700;
+     letter-spacing: -0.075em;
+     line-height: 1;
+ }
+ 
+ .progress-number small {
+     font-size: 0.92rem;
+     font-weight: 400;
+     letter-spacing: 0;
+ }
+ 
+ 
+ /* ========================================
+    6. LINHA DE PROGRESSÃO — CINCO MARCOS
+ ======================================== */
+ 
+ .milestones {
+     position: relative;
+ 
+     margin: 2px 0 0;
+ 
+     display: grid;
+     grid-template-columns: repeat(5, minmax(0, 1fr));
+ 
+     isolation: isolate;
+ }
+ 
+ 
+ /* Linha horizontal principal */
+ 
+ .milestones::before {
+     content: '';
+ 
+     position: absolute;
+     z-index: -1;
+ 
+     top: 13px;
+     left: 10%;
+     right: 10%;
+ 
+     height: 3px;
+ 
+     background: var(--meta-linha);
+     border-radius: 10px;
+ }
+ 
+ 
+ /* Marco individual */
+ 
+ .milestone {
+     position: relative;
+ 
+     display: grid;
+     justify-items: center;
+     gap: 7px;
+ 
+     font-size: 0.76rem;
+     color: var(--secundario);
+ }
+ 
+ 
+ /* Conexão entre os marcos */
+ 
+ .milestone:not(:first-child)::before {
+     content: '';
+ 
+     position: absolute;
+     z-index: -1;
+ 
+     top: 13px;
+     right: 50%;
+ 
+     width: 100%;
+     height: 3px;
+ 
+     background: transparent;
+ }
+ 
+ 
+ /* Conexão concluída */
+ 
+ .milestone.done:not(:first-child)::before {
+     background: var(--meta-concluida);
+ }
+ 
+ 
+ /* ========================================
+    7. MARCADORES CIRCULARES
+ ======================================== */
+ 
+ /* Estado padrão */
+ 
+ .dot {
+     width: 29px;
+     height: 29px;
+ 
+     display: grid;
+     place-items: center;
+ 
+     background: var(--papel);
+     border: 2px solid var(--meta-borda);
+     border-radius: 50%;
+ 
+     font-size: 0.85rem;
+     color: var(--meta-marca);
+ }
+ 
+ 
+ /* Marco concluído */
+ 
+ .done .dot {
+     background: var(--grafico-verde);
+     border-color: var(--grafico-verde);
+     color: white;
+ 
+     animation: pop 0.35s ease;
+ }
+ 
+ 
+ /* Próximo marco */
+ 
+ .milestone.next .dot {
+     border-color: var(--meta-proximo);
+     box-shadow: 0 0 0 4px var(--meta-proximo-suave);
+ }
+ 
+ 
+ /* ========================================
+    8. CONTADOR DE SOBRIEDADE
+ ======================================== */
+ 
+ .counter {
+     display: grid;
+     grid-template-columns: repeat(4, minmax(0, 1fr));
+     gap: 7px;
+ }
+ 
+ 
+ /* Cartões de dias, semanas, meses e anos */
+ 
+ .counter div {
+     padding: 13px 5px;
+ 
+     display: grid;
+     gap: 4px;
+ 
+     background: var(--meta-contador-fundo);
+     border-radius: 12px;
+ 
+     text-align: center;
+     color: var(--meta-contador-tinta);
+ }
+ 
+ 
+ /* Valores numéricos */
+ 
+ .counter strong {
+     font-size: clamp(1.25rem, 3vw, 2rem);
+     letter-spacing: -0.05em;
+ }
+ 
+ 
+ /* Unidades de tempo */
+ 
+ .counter span {
+     font-size: 0.75rem;
+ }
+ 
+ 
+ /* ========================================
+    9. HISTÓRICO DE CONQUISTAS
+ ======================================== */
+ 
+ .history-list {
+     margin-top: 12px;
+ 
+     display: grid;
+     gap: 10px;
+ }
+ 
+ .history-entry {
+     display: flex;
+     align-items: center;
+     gap: 10px;
+ 
+     font-size: 0.86rem;
+ }
+ 
+ .history-entry .icon {
+     color: var(--verde);
+ }
+ 
+ 
+ /* ========================================
+    10. PAINEL DE ORIENTAÇÃO — KAREN
+ ======================================== */
+ 
+ .side-note {
+     background: var(--meta-lembrete);
+ }
+ 
+ .side-note img {
+     width: 58px;
+     height: 58px;
+ 
+     float: right;
+ 
+     animation: bob 4s ease-in-out infinite;
+ }
+ 
+ 
+ /* ========================================
+    11. BARRA DE PROGRESSO
+ ======================================== */
+ 
+ .bar {
+     height: 9px;
+ 
+     background: var(--meta-barra);
+     border-radius: 10px;
+ 
+     overflow: hidden;
+ }
+ 
+ .bar progress {
+     width: 100%;
+     height: 9px;
+ 
+     display: block;
+     appearance: none;
+ 
+     border: 0;
+ }
+ 
+ 
+ /* Chrome, Edge e Safari */
+ 
+ .bar progress::-webkit-progress-bar {
+     background: var(--meta-barra);
+ }
+ 
+ .bar progress::-webkit-progress-value {
+     background: var(--meta-barra-valor);
+     border-radius: 10px;
+ }
+ 
+ 
+ /* Firefox */
+ 
+ .bar progress::-moz-progress-bar {
+     background: var(--meta-barra-valor);
+     border-radius: 10px;
+ }
+ 
+ 
+ /* ========================================
+    12. ANIMAÇÕES
+ ======================================== */
+ 
+ /* Entrada dos cartões */
+ 
+ @keyframes appear {
+ 
+     from {
+         opacity: 0;
+         transform: translateY(7px);
+     }
+ 
+     to {
+         opacity: 1;
+         transform: translateY(0);
+     }
+ 
+ }
+ 
+ 
+ /* Destaque dos marcos concluídos */
+ 
+ @keyframes pop {
+ 
+     50% {
+         transform: scale(1.13);
+     }
+ 
+ }
+ 
+ 
+ /* ========================================
+    13. RESPONSIVIDADE — TABLETS
+ ======================================== */
+ 
+ @media (max-width: 850px) {
+ 
+     .metas-layout {
+         grid-template-columns: 1fr;
+     }
+ 
+ }
+ 
+ 
+ /* ========================================
+    14. RESPONSIVIDADE — CELULARES
+ ======================================== */
+ 
+ @media (max-width: 550px) {
+ 
+     /* Indicadores gerais */
+ 
+     .metric {
+         padding: 12px 9px;
+     }
+ 
+     .metric span {
+         font-size: 0.73rem;
+     }
+ 
+     .metric strong {
+         font-size: 1.4rem;
+     }
+ 
+     /* Ajuste persona*/
+
+     .hero .karen {
+          height: 200px;
+      }
+ 
+     /* Contador de sobriedade */
+ 
+     .counter span {
+         font-size: 0.66rem;
+     }
+ 
+ 
+     /* Cartões de metas */
+ 
+     .item-meta {
+         gap: 14px;
+     }
+ 
+     .goal-icon {
+         width: 40px;
+         height: 40px;
+     }
+ 
+ }

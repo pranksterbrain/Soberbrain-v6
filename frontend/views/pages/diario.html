@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Diário · Soberbrain</title>
+    <link rel="stylesheet" href="/css/core/base.css">
+    <link rel="stylesheet" href="/css/core/layout.css">
+    <link rel="stylesheet" href="/css/components/controls.css">
+
+    
+    
+<link rel="stylesheet" href="/css/components/records.css">
+<link rel="stylesheet" href="/css/pages/diario.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+
+<div class="shell">
+    <header class="sidebar" id="sidebar"></header>
+    <main id="main-content" class="main diary-page">
+        <header class="top" id="top"></header>
+        <section class="hero diary-hero">
+            <div>
+                <span class="eyebrow">Meu ritmo</span>
+                <h1>Como foi seu dia?</h1>
+                <p>Um espaço para entender o que você sente, faz e vive. Registre apenas o que fizer sentido para você.</p>
+            </div>
+            <div class="art"><img class="karen" src="/assets/karen/diario.webp" alt="Karen escrevendo no diário"></div>
+        </section>
+        <div class="diary-layout">
+            <section class="card diary-editor" aria-labelledby="record-title">
+                <div class="diary-heading">
+                    <div><span class="eyebrow">Seu espaço</span><h2 id="record-title">Novo registro</h2></div>
+                    <label class="diary-date">Data<input type="date" name="data" form="record-form" required></label>
+                </div>
+                <p class="notice">Só a data e pelo menos uma informação são necessárias.</p>
+                <form id="record-form" class="diary-form">
+                    <fieldset class="diary-section">
+                        <legend><span class="step-number">01</span> Como você se sentiu?</legend>
+                        <p class="notice">Escolha um humor ou deixe em branco.</p>
+                        <div id="moods" class="moods"></div>
+                        <details class="diary-details" id="wellbeing">
+                            <summary>Mais sobre seu bem-estar</summary>
+                            <div class="diary-fields">
+                                <label>Sono (horas)<input name="sono" type="number" min="0" max="24" step="any" placeholder="Ex.: 7,5"></label>
+                                <label>Energia<select name="energia"><option value="">Não informar</option><option value="1">Muito baixa</option><option value="2">Baixa</option><option value="3">Moderada</option><option value="4">Alta</option><option value="5">Muito alta</option></select></label>
+                                <label>Estresse<select name="estresse"><option value="">Não informar</option><option value="1">Muito baixo</option><option value="2">Baixo</option><option value="3">Moderado</option><option value="4">Alto</option><option value="5">Muito alto</option></select></label>
+                            </div>
+                        </details>
+                    </fieldset>
+                    <fieldset class="diary-section">
+                        <legend><span class="step-number">02</span> Substâncias</legend>
+                        <p class="notice">Adicione uma ou mais substâncias que deseja acompanhar. Cada uma tem seu próprio registro.</p>
+                        <div class="substance-picker">
+                            <label>Buscar no catálogo<input type="search" id="substance-search" placeholder="Digite o nome da substância" autocomplete="off"></label>
+                            <div class="picker-row">
+                                <label>Selecionar substância<select id="substance-select"><option value="">Escolha uma substância</option></select></label>
+                                <button type="button" class="btn ghost" id="add-substance" disabled>+ Adicionar</button>
+                            </div>
+                        </div>
+                        <p class="notice" id="substance-count" aria-live="polite">Nenhuma substância adicionada.</p>
+                        <div id="substance-list" class="substance-list"></div>
+                    </fieldset>
+                    <fieldset class="diary-section">
+                        <legend><span class="step-number">03</span> Atividades e situações</legend>
+                        <p class="notice">Marque quantas opções quiser. Você pode combinar hábitos e situações do dia.</p>
+                        <div id="activities" class="activity-groups"></div>
+                        <p class="notice" id="activity-count" aria-live="polite">Nenhuma opção selecionada.</p>
+                    </fieldset>
+                    <fieldset class="diary-section">
+                        <legend><span class="step-number">04</span> Sua reflexão</legend>
+                        <label>O que gostaria de lembrar?<textarea name="nota" maxlength="2000" rows="5" placeholder="Algo que aconteceu, um gatilho, uma conquista ou como você está agora..."></textarea></label>
+                        <small id="note-count" class="note-count">0 / 2000</small>
+                    </fieldset>
+                    <p id="error" class="error" role="alert"></p>
+                    <div class="diary-save">
+                        <button type="submit" class="btn peach" id="save-record" disabled>Salvar registro</button>
+                        <button type="button" class="btn ghost" id="cancel-edit" hidden>Cancelar edição</button>
+                        <small>Seus registros ajudam a acompanhar suas metas.</small>
+                    </div>
+                </form>
+            </section>
+            <aside class="diary-aside">
+                <section class="card diary-history">
+                    <div class="spread"><h2>Meus registros</h2><span id="history-count" class="history-count">0</span></div>
+                    <p class="notice">Sua história, no seu tempo.</p>
+                    <label class="history-search">Filtrar por data<input type="date" id="history-date"></label>
+                    <button type="button" class="btn ghost sm" id="clear-filter" hidden>Limpar filtro</button>
+                    <div id="records" class="records-list" aria-live="polite"></div>
+<button class="btn ghost" id="more-records" type="button" hidden>Mostrar mais registros</button>
+                </section>
+                <section class="card diary-note">
+                    <span class="eyebrow">Lembrete da Karen</span>
+                    <h3>Um dia não define sua jornada.</h3>
+                    <p>Registre sem se julgar. Pequenas observações também ajudam a entender seus padrões.</p>
+                    <a class="btn ghost sm" href="/pages/metas.html">Acompanhar minhas metas →</a>
+                </section>
+            </aside>
+        </div>
+    </main>
+    <footer class="footer" id="footer"></footer>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="module" src="/js/pages/diario.js"></script>
+</body>
+</html>

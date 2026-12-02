@@ -1,0 +1,20 @@
+/* PERFIL, PREFERÊNCIAS E PRIVACIDADE */
+.profile-page .grid {
+    align-items: start;
+}
+.profile-page .privacy-card {
+    grid-column: 1 / -1;
+}
+.profile-page .privacy-card .btn {
+    justify-self: start;
+    min-width: min(100%, 230px);
+}
+.profile-page #social-connections {
+    padding-top: 18px;
+    border-top: 1px solid var(--linha);
+}
+@media (max-width: 650px) {
+    .profile-page .privacy-card .btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Metas · Soberbrain</title>
+        <link rel="stylesheet" href="/css/core/base.css">
+        <link rel="stylesheet" href="/css/core/layout.css">
+        <link rel="stylesheet" href="/css/components/controls.css">
+        <link rel="stylesheet" href="/css/components/records.css">
+        <link rel="stylesheet" href="/css/pages/metas.css">
+    </head>
+    <body class="metas-page">
+        <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+        <div class="shell">
+            <header class="sidebar" id="sidebar">
+            </header>
+            <main id="main-content" class="main">
+                <header class="top" id="top">
+                </header>
+                <section class="hero">
+                    <div>
+                        <span class="eyebrow">01 / Seu caminho</span>
+                        <h1>Pequenos passos,<br>grandes mudanças.</h1>
+                        <p>O progresso tem o seu ritmo. Escolha o que deseja acompanhar e reconheça cada etapa do caminho.</p>
+                    </div>
+                    <div class="art">
+                        <img class="karen" src="/assets/karen/metas.webp" alt="Karen celebrando uma conquista com uma bandeira">
+                    </div>
+                </section>
+                <section class="meta-overview" aria-label="Resumo das metas">
+                    <div class="metric">
+                        <span>Em acompanhamento</span>
+                        <strong id="active">—</strong>
+                    </div>
+                    <div class="metric">
+                        <span>Conquistas registradas</span>
+                        <strong id="achieved">—</strong>
+                    </div>
+                    <div class="metric">
+                        <span>Substâncias acompanhadas</span>
+                        <strong id="tracked">—</strong>
+                    </div>
+                </section>
+                <section class="section-head spread">
+                    <div>
+                        <h2>Minhas metas</h2>
+                        <div class="tabs" aria-label="Filtrar metas">
+                            <button class="tab" data-filter="all" aria-pressed="true">Todas</button>
+                            <button class="tab" data-filter="ongoing" aria-pressed="false">Em andamento</button>
+                            <button class="tab" data-filter="done" aria-pressed="false">Concluídas</button>
+                        </div>
+                    </div>
+                    <button class="btn peach" id="new" disabled>＋ Nova meta</button>
+                </section>
+                <p id="load-error" class="error" role="alert">
+                </p>
+                <div class="metas-layout">
+                    <section class="lista-metas" id="goals" aria-label="Lista de metas" aria-live="polite">
+                        <p class="muted">Carregando metas…</p>
+                    </section>
+                    <aside class="side-panel">
+                        <section class="card side-note">
+                            <img src="/assets/icons/sprout.svg" alt="">
+                            <span class="eyebrow">Um lembrete da Karen</span>
+                            <h3 id="karen-note">Você não começa do zero.</h3>
+                            <p class="notice">Um dia difícil não apaga o caminho que você já percorreu. O histórico continua sendo seu.</p>
+                        </section>
+                        <section class="card">
+                            <h3>Seu histórico de conquistas</h3>
+                            <div class="history-list" id="history">
+                            </div>
+                        </section>
+                        <section class="card stack">
+                            <h3>Seu Diário importa.</h3>
+                            <p class="notice">O acompanhamento usa o que você registra. A ausência de registro não confirma abstinência.</p>
+                            <a class="btn ghost" href="/pages/diario.html">Registrar meu dia →</a>
+                        </section>
+                        <p class="notice">Não altere medicamentos prescritos ou interrompa o consumo de álcool ou sedativos de forma abrupta sem orientação profissional, pois a abstinência pode exigir cuidado médico.</p>
+                    </aside>
+                </div>
+                <dialog class="dialog" id="goal-dialog" aria-labelledby="dialog-title">
+                    <div class="spread">
+                        <h2 id="dialog-title">Nova meta</h2>
+                        <button type="button" class="icon-btn" id="close" aria-label="Fechar">×</button>
+                    </div>
+                    <form id="goal-form" class="stack">
+                        <label>Título da meta<input name="titulo" required maxlength="80" placeholder="Ex.: Mais espaço para mim">
+                        </label>
+                        <label>O que você quer acompanhar?<select name="tipo" required>
+                                <option value="abstinencia">Tempo sem consumo</option>
+                                <option value="reducao">Redução de frequência</option>
+                                <option value="bemestar">Bem-estar e hábitos</option>
+                            </select>
+                        </label>
+                        <label id="sub-field">Substância<select name="substancia_id" required>
+                            </select>
+                        </label>
+                        <label id="activity-field" hidden>Atividade<select name="atividade">
+                                <option value="humor">Registrar humor</option>
+                                <option>Exercício</option>
+                                <option>Estudo</option>
+                                <option>Trabalho</option>
+                                <option>Descanso</option>
+                                <option>Lazer</option>
+                                <option>Social</option>
+                                <option>Sono</option>
+                                <option>Alimentação</option>
+                                <option>Autocuidado</option>
+                                <option>Terapia</option>
+                                <option>Meditação</option>
+                                <option>Leitura</option>
+                                <option>Música</option>
+                                <option>Família</option>
+                                <option>Amigos</option>
+                                <option>Comemoração</option>
+                                <option>Ansiedade</option>
+                                <option>Conflito</option>
+                                <option>Solidão</option>
+                                <option>Tédio</option>
+                                <option>Estresse</option>
+                                <option>Dor</option>
+                            </select>
+                        </label>
+                        <div class="fields">
+                            <label>Data de início<input type="date" name="inicio" required>
+                            </label>
+                            <label>Duração em dias<input type="number" name="dias" min="1" max="3650" value="30" required>
+                            </label>
+                            <label class="wide" id="limit-field" hidden>
+                                <span id="limit-label">Limite de dias com uso</span>
+                                <input name="limite" type="number" min="0" max="3650" value="0">
+                            </label>
+                        </div>
+                        <p class="notice" id="goal-help">A data inicial é o dia zero. O tempo é calculado a partir da data escolhida ou do último uso registrado.</p>
+                        <p class="error" id="goal-error" role="alert">
+                        </p>
+                        <div class="actions">
+                            <button type="button" class="btn ghost" id="cancel">Cancelar</button>
+                            <button class="btn peach" type="submit">Salvar meta</button>
+                        </div>
+                    </form>
+                </dialog>
+            </main>
+            <footer class="footer" id="footer">
+            </footer>
+        </div>
+        <div class="toast" id="toast" role="status" hidden>
+        </div>
+        <script type="module" src="/js/pages/metas.js">
+        </script>
+    </body>
+</html>

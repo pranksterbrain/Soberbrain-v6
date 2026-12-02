@@ -1,0 +1,40 @@
+/* ========================================
+   REGISTROS, RESUMOS E AÇÕES RÁPIDAS
+======================================== */
+.record {
+  display: grid;
+  gap: 8px;
+
+  border-bottom: 1px solid var(--linha);
+  padding: 12px 0;
+}
+
+.record:last-child {
+  border-bottom: 0;
+}
+
+.records-list {
+  display: grid;
+  gap: 4px;
+}
+
+
+/* Ações rápidas e estatísticas compartilhadas. */
+.stat {
+  font-size: 2rem;
+  letter-spacing: -0.05em;
+}
+
+.quick {
+  display: grid;
+  gap: 15px;
+
+  margin-top: 18px;
+}
+
+.quick .btn {
+  justify-self: start;
+}
+
+
+.record p { overflow-wrap: anywhere; white-space: pre-wrap; }

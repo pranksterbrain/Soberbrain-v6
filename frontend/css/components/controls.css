@@ -1,0 +1,277 @@
+/* ========================================
+   1. BOTÕES E ESTADOS DE INTERAÇÃO
+======================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--escuro);
+    color: var(--papel);
+    font-weight: 650;
+    line-height: 1.25;
+    text-align: center;
+    transition: transform 0.16s, background 0.16s;
+}
+
+.btn:not(:disabled):hover {
+    transform: translateY(-1px);
+    background: var(--escuro-hover);
+}
+
+.btn:not(:disabled):active {
+    transform: scale(0.98);
+}
+
+.btn.peach {
+    background: var(--pessego);
+    border-color: var(--pessego-borda);
+    color: var(--pessego-tinta);
+}
+
+.btn.peach:not(:disabled):hover {
+    background: var(--pessego-hover);
+}
+
+.btn.ghost {
+    background: transparent;
+    border-color: var(--linha-controle);
+    color: var(--tinta);
+}
+
+.btn.ghost:not(:disabled):hover {
+    background: var(--suave);
+}
+
+.btn.danger {
+    background: var(--erro-suave);
+    color: var(--erro);
+    border-color: var(--erro-borda);
+}
+
+.btn.danger:not(:disabled):hover {
+    background: var(--erro);
+    color: var(--papel);
+}
+
+.btn.sm {
+    min-height: 36px;
+    padding: 8px 12px;
+    font-size: 0.84rem;
+}
+
+.icon-btn {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 1px solid var(--linha);
+    border-radius: 10px;
+}
+
+.icon-btn:not(:disabled):hover {
+    background: var(--suave);
+}
+
+/* ========================================
+   2. FORMULÁRIOS E CAMPOS
+======================================== */
+label {
+    display: grid;
+    gap: 6px;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+input, select, textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px 12px;
+    background: var(--papel);
+    border: 1px solid var(--linha-campo);
+    border-radius: 12px;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--foco);
+}
+
+input:disabled, select:disabled, textarea:disabled {
+    background-color: var(--fundo);
+    color: var(--secundario);
+}
+
+select {
+    appearance: none;
+    padding-right: 34px;
+    background-image: url('/assets/icons/chevron.svg');
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    cursor: pointer;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 96px;
+}
+
+input[type="radio"], input[type="checkbox"] {
+    width: auto;
+    min-height: auto;
+    accent-color: var(--foco);
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.fields .wide {
+    grid-column: 1 / -1;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* ========================================
+   3. DIÁLOGOS, FILTROS E AVISOS
+======================================== */
+.dialog {
+    width: min(530px, calc(100% - 24px));
+    max-height: 90dvh;
+    overflow: auto;
+    border: 1px solid var(--linha);
+    border-radius: 24px;
+    padding: 24px;
+    background: var(--papel);
+    color: var(--tinta);
+    box-shadow: 0 20px 70px var(--sombra-dialogo);
+}
+
+.dialog::backdrop {
+    background: var(--fundo-dialogo);
+}
+
+.dialog form {
+    margin-top: 18px;
+}
+
+.dialog .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.tab {
+    min-height: 38px;
+    padding: 8px 13px;
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--secundario);
+    font-size: 0.85rem;
+}
+
+.tab[aria-pressed="true"] {
+    background: var(--suave);
+    color: var(--tinta);
+    border-color: var(--foco);
+    font-weight: 700;
+}
+
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 22px;
+    z-index: 20;
+    max-width: min(380px, calc(100% - 40px));
+    padding: 14px 18px;
+    background: var(--escuro);
+    color: var(--papel);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px var(--sombra-toast);
+}
+
+/* ========================================
+   4. SELEÇÃO DE HUMORES
+======================================== */
+.moods {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.mood {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    min-width: 0;
+    gap: 4px;
+    padding: 7px 2px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 14px;
+}
+
+.mood img {
+    width: 100%;
+    max-width: 72px;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    transition: transform 0.2s;
+}
+
+.mood small {
+    font-size: 0.73rem;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.mood[aria-pressed="true"] {
+    border-color: var(--foco);
+    background: var(--suave);
+}
+
+.mood:not(:disabled):hover {
+    background: var(--suave);
+}
+
+.mood:hover img {
+    transform: translateY(-3px) rotate(-5deg);
+}
+
+/* ========================================
+   5. RESPONSIVIDADE
+======================================== */
+@media (max-width: 550px) {
+    .fields {
+        grid-template-columns: 1fr;
+    }
+    .toast {
+        bottom: 18px;
+    }
+    .mood small {
+        font-size: 0.68rem;
+    }
+}

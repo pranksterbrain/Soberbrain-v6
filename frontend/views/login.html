@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Entrar · Soberbrain</title>
+        <link rel="stylesheet" href="/css/core/base.css">
+        <link rel="stylesheet" href="/css/core/layout.css">
+        <link rel="stylesheet" href="/css/components/controls.css">
+        <link rel="stylesheet" href="/css/components/records.css">
+        <link rel="stylesheet" href="/css/pages/login.css">
+        <link rel="stylesheet" href="/css/components/oauth.css">
+    </head>
+    <body class="auth-page">
+        <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+        <header class="public-header">
+            <a class="brand" href="/pages/inicio.html">
+                <img src="/assets/icons/brand.png" alt="">
+                <span>SoberBrain</span>
+            </a>
+        </header>
+        <main id="main-content" class="auth">
+            <section class="hero">
+                <div>
+                    <span class="eyebrow">Soberbrain.</span>
+                    <h1>Seu ritmo.<br>Suas escolhas.</h1>
+                    <p>Um espaço para se conhecer sem julgamentos.</p>
+                </div>
+                <img class="karen" src="/assets/karen/inicio.webp" alt="Karen">
+            </section>
+            <section class="card stack">
+                <h2 id="auth-title">Entre no seu espaço</h2>
+                <form id="auth-form" class="stack">
+                    <label id="name-field" hidden>Nome<input name="nome" maxlength="60">
+                    </label>
+                    <label>E-mail<input name="email" type="email" maxlength="120" required autocomplete="email">
+                    </label>
+                    <label>Senha<input name="senha" type="password" required minlength="8" maxlength="128" autocomplete="current-password">
+                    </label>
+                    <p class="error" role="alert" id="error">
+                    </p>
+                    <button class="btn peach" id="submit">Entrar</button>
+                </form>
+                <section class="stack oauth-actions" id="social-login" aria-label="Login social">
+                    <p class="oauth-divider notice">ou continue com</p>
+                    <button type="button" class="oauth-button" id="login-google" disabled aria-describedby="oauth-login-status">
+                        <img src="/assets/icons/oauth/google.png" alt="Entrar com Google" width="2048" height="682" draggable="false">
+                    </button>
+                    <button type="button" class="oauth-button" id="login-discord" disabled aria-describedby="oauth-login-status">
+                        <img src="/assets/icons/oauth/discord.png" alt="Entrar com Discord" width="2048" height="682" draggable="false">
+                    </button>
+                    <p class="notice oauth-status" id="oauth-login-status" role="status">Verificando os métodos de login disponíveis…</p>
+                    <p class="notice">Usamos apenas sua identificação e e-mail. Seu diário não é enviado aos provedores.</p>
+                </section>
+                <button class="btn ghost" id="toggle">Criar conta</button>
+                <button class="btn ghost" id="demo">Explorar demonstração</button>
+                <p class="notice">Versão acadêmica local. Use informações fictícias na demonstração.</p>
+            </section>
+        </main>
+        <footer class="footer public-footer" id="footer">
+        </footer>
+        <script type="module" src="/js/pages/login.js">
+        </script>
+    </body>
+</html>

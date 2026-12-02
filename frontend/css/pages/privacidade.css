@@ -1,0 +1,13 @@
+/* TEXTOS E POLÍTICAS */
+.legal {
+    max-width: 920px;
+    width: 100%;
+}
+.legal h2:not(:first-child) {
+    margin-top: 25px;
+    scroll-margin-top: 20px;
+}
+.legal p {
+    margin: 12px 0;
+    max-width: 78ch;
+}

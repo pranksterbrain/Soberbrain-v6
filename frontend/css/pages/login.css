@@ -1,0 +1,76 @@
+/* ========================================
+   1. ESTRUTURA DA AUTENTICAÇÃO
+======================================== */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.auth {
+    width: min(calc(100% - 2 * var(--gutter)), 1000px);
+    margin: 30px auto 55px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(20px, 5vw, 60px);
+}
+
+.auth .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 8px 0;
+    gap: 18px;
+}
+
+.auth .hero h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.auth .hero .karen {
+    width: 100%;
+    height: clamp(240px, 32vw, 340px);
+}
+
+.auth .card {
+    min-width: 0;
+    padding: clamp(20px, 4vw, 32px);
+    border-radius: 30px;
+}
+
+.auth .error:empty {
+    display: none;
+}
+
+.auth .btn {
+    min-height: 46px;
+}
+
+.auth .oauth-button {
+    width: 100%;
+}
+
+.auth .notice {
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   2. RESPONSIVIDADE
+======================================== */
+@media (max-width: 700px) {
+    .auth {
+        grid-template-columns: 1fr;
+        margin: 20px auto 35px;
+        gap: 18px;
+    }
+    .auth .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(90px, 30%);
+        gap: 8px;
+    }
+    .auth .hero .karen {
+        height: 135px;
+    }
+    .auth .hero h1 {
+        font-size: clamp(1.65rem, 6vw, 2.2rem);
+    }
+}

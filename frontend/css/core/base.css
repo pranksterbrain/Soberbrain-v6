@@ -1,0 +1,350 @@
+/* ========================================
+   1. VARIÁVEIS GLOBAIS
+======================================== */
+
+:root {
+    /* Cores principais */
+    --fundo: #f3f3f3;
+    --papel: #fff;
+    --tinta: #181315;
+    --secundario: #635c5e;
+    --linha: #d6d2d2;
+    --escuro: #291f26;
+
+    /* Identidade visual */
+    --pessego: #e0ac9a;
+    --suave: #f4e7e1;
+    --foco: #714632;
+
+    /* Cores de estado */
+    --erro: #873128;
+    --verde: #486b59;
+    --verde-suave: #e5ede5;
+
+    /* Paleta de emoções */
+    --humor-muito-bem: #9eb2a0;
+    --humor-bem: #b6bdb4;
+    --humor-neutro: #a9bdd2;
+    --humor-mal: #e2b6a1;
+    --humor-muito-mal: #d79384;
+
+    /* Superfícies e destaques do Calendário */
+    --fundo-calendario: #fffdfa;
+    --humor-sem-registro: #f8f7f6;
+    --grafico-verde: #78967e;
+    --favorito: #936824;
+    --favorito-suave: #f6ecd7;
+    --erro-suave: #fff4ef;
+
+    /* Bordas e sombras */
+    --foco-visivel: #98634c;
+    --linha-tracejada: #c8bdb5;
+    --radius: 26px;
+    --shadow: none;
+
+    /* Controles, estados e superfícies específicas */
+    --escuro-hover: #4d3d48;
+    --pessego-borda: #b78373;
+    --pessego-tinta: #382721;
+    --pessego-hover: #e8bcae;
+    --linha-controle: #777174;
+    --linha-campo: #d7cec7;
+    --erro-borda: #e5c9bf;
+    --sombra-dialogo: #241e2450;
+    --fundo-dialogo: #29242666;
+    --sombra-toast: #33283133;
+    --linha-calendario: #b6afb0;
+    --rodape-secundario: #e2dbe0;
+    --meta-fundo: #eee8e1;
+    --meta-tinta: #614f44;
+    --meta-atencao-fundo: #f7e4dc;
+    --meta-atencao-tinta: #854d38;
+    --meta-linha: #e4dcd6;
+    --meta-borda: #d8cec4;
+    --meta-marca: #75665d;
+    --meta-concluida: #94aa95;
+    --meta-proximo: #a8755d;
+    --meta-proximo-suave: #f3e2d7;
+    --meta-contador-fundo: #edf2e9;
+    --meta-contador-tinta: #3f5948;
+    --meta-barra: #e9e2db;
+    --meta-barra-valor: #87a28c;
+    --meta-lembrete: #e9ede3;
+    --diario-fundo: #f8f6f4;
+    --diario-borda: #dfd8d3;
+    --diario-borda-hover: #bba89f;
+    --diario-borda-selecionada: #96ab9a;
+
+    /* Tipografia */
+    font-family: Inter, Segoe UI, Arial, sans-serif;
+    font-size: 15px;
+
+    /* Estilização global */
+    color: var(--tinta);
+    background: var(--fundo);
+}
+
+/* ========================================
+    2. RESET E CONFIGURAÇÕES GERAIS
+ ======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ========================================
+    3. TIPOGRAFIA
+ ======================================== */
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: -0.045em;
+  line-height: 1.07;
+}
+
+h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.035em;
+}
+
+h3 {
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+
+p {
+  line-height: 1.6;
+}
+
+small,
+.muted {
+  color: var(--secundario);
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--foco);
+}
+
+/* ========================================
+    4. BOTÕES E INTERAÇÕES
+ ======================================== */
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--foco-visivel);
+  outline-offset: 3px;
+}
+
+/* ========================================
+    5. ESTRUTURAS DE LAYOUT
+ ======================================== */
+
+.stack {
+  display: grid;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.spread {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ========================================
+    6. COMPONENTES GERAIS
+ ======================================== */
+
+.card {
+  min-width: 0;
+  padding: 22px;
+
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.section-head {
+  margin: 28px 0 14px;
+}
+
+.empty {
+  padding: 30px;
+
+  border: 1px dashed var(--linha-tracejada);
+  border-radius: 18px;
+
+  color: var(--secundario);
+  text-align: center;
+}
+
+/* ========================================
+    7. MENSAGENS E FEEDBACK
+ ======================================== */
+
+.notice {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--secundario);
+}
+
+.error {
+  color: var(--erro);
+}
+
+.success {
+  color: var(--verde);
+}
+
+/* ========================================
+    8. VISIBILIDADE E ACESSIBILIDADE
+ ======================================== */
+
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+.sr {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ========================================
+    9. RESPONSIVIDADE
+ ======================================== */
+
+@media (max-width: 650px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  .spread {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+/* ========================================
+    10. ACESSIBILIDADE DE MOVIMENTO
+ ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* 11. NAVEGAÇÃO POR TECLADO E ROBUSTEZ DE TEXTO */
+.skip-link {
+    position: fixed;
+    left: 12px;
+    top: 10px;
+    z-index: 100;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--escuro);
+    color: var(--papel);
+    transform: translateY(-180%);
+}
+.skip-link:focus {
+    transform: translateY(0);
+}
+.error:empty, .notice:empty {
+    display: none;
+}
+p, h1, h2, h3, label {
+    overflow-wrap: anywhere;
+}
+
+/* 12. TEMA CLARO COM CONTRASTE REFORÇADO */
+:root[data-theme="contraste"] {
+    --fundo: #f4f2ef;
+    --papel: #fff;
+    --tinta: #171315;
+    --secundario: #463e40;
+    --linha: #80777a;
+    --linha-campo: #80777a;
+    --linha-controle: #4c4146;
+    --linha-calendario: #80777a;
+    --foco: #603421;
+    --foco-visivel: #603421;
+    --diario-borda: #887b74;
+}

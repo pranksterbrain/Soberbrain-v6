@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Check-in · Soberbrain</title>
+        <link rel="stylesheet" href="/css/core/base.css">
+        <link rel="stylesheet" href="/css/core/layout.css">
+        <link rel="stylesheet" href="/css/components/controls.css">
+        <link rel="stylesheet" href="/css/components/records.css">
+    </head>
+    <body>
+        <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+        <div class="shell">
+            <header class="sidebar" id="sidebar">
+            </header>
+            <main id="main-content" class="main">
+                <header class="top" id="top">
+                </header>
+                <section class="hero section-head">
+                    <div>
+                        <span class="eyebrow">Check-in rápido</span>
+                        <h1>Um minuto para você.</h1>
+                        <p>Registre como se sente hoje. Este módulo usa a mesma conta e o mesmo Diário do site.</p>
+                    </div>
+                    <div class="art">
+                        <img class="karen" src="/assets/karen/checkin.webp" alt="Karen">
+                    </div>
+                </section>
+                <section class="card quick">
+                    <form id="checkin" class="stack">
+                        <h2>Como está seu humor?</h2>
+                        <div class="moods" id="moods">
+                        </div>
+                        <label>Reflexão opcional<textarea name="nota" maxlength="2000">
+                            </textarea>
+                        </label>
+                        <p class="error" id="error" role="alert">
+                        </p>
+                        <button class="btn peach" type="submit">Salvar check-in</button>
+                    </form>
+                    <a href="/pages/diario.html">Abrir Diário completo →</a>
+                </section>
+            </main>
+            <footer class="footer" id="footer">
+            </footer>
+        </div>
+        <div id="toast" class="toast" role="status" hidden>
+        </div>
+        <script type="module" src="/js/pages/checkin.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,9 @@
+OK DOM: /login.html
+OK DOM: /pages/inicio.html
+OK DOM: /
+OK DOM: /pages/diario.html
+OK DOM: /pages/calendario.html
+OK DOM: /pages/metas.html
+OK DOM: /pages/perfil.html
+OK DOM: /pages/checkin.html
+OK DOM: /pages/privacidade.html

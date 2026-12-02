@@ -1,0 +1,123 @@
+/* ========================================
+   1. SEÇÃO DE AUTENTICAÇÃO SOCIAL
+======================================== */
+
+.oauth-actions {
+    gap: 10px;
+}
+
+.oauth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    text-align: center;
+}
+
+.oauth-divider::before,
+.oauth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+
+    background: var(--linha);
+}
+
+/* ========================================
+   2. BOTÕES ILUSTRADOS
+======================================== */
+
+.oauth-button {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    aspect-ratio: 49 / 10;
+    padding: 0;
+
+    /* O próprio asset já inclui o contorno. */
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    overflow: hidden;
+
+    transition: transform 0.2s ease, filter 0.2s ease,
+                opacity 0.2s ease;
+}
+
+.oauth-button img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    /* Remove visualmente as margens transparentes do PNG,
+       sem distorcer a ilustração nem precisar editar o asset. */
+    object-fit: cover;
+    object-position: center 54%;
+    pointer-events: none;
+}
+
+/* ========================================
+   3. INTERAÇÕES E ESTADOS
+======================================== */
+
+.oauth-button:not(:disabled):hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 3px 0 var(--linha));
+}
+
+.oauth-button:not(:disabled):active {
+    transform: scale(0.985);
+    filter: none;
+}
+
+.oauth-button:focus-visible {
+    outline: 3px solid var(--foco-visivel);
+    outline-offset: 3px;
+}
+
+.oauth-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    filter: none;
+}
+
+.oauth-status {
+    color: var(--secundario);
+    text-align: left;
+}
+
+/* ========================================
+   4. CONEXÕES NO PERFIL
+======================================== */
+
+#social-connections .btn {
+    width: 100%;
+    min-height: 42px;
+}
+
+/* ========================================
+   5. RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 550px) {
+    .oauth-actions {
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oauth-button {
+        transition: none;
+    }
+
+    .oauth-button:not(:disabled):hover,
+    .oauth-button:not(:disabled):active {
+        transform: none;
+    }
+}

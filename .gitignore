@@ -1,0 +1,10 @@
+node_modules/
+*.sqlite
+*.sqlite-*
+.env
+
+node_modules/
+*.sqlite.tmp
+
+# Arquivos temporários do configurador (podem conter segredos)
+.env.oauth-tmp-*

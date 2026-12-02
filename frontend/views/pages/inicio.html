@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Boas-vindas · Soberbrain</title>
+        <link rel="stylesheet" href="/css/core/base.css">
+        <link rel="stylesheet" href="/css/core/layout.css">
+        <link rel="stylesheet" href="/css/components/controls.css">
+        <link rel="stylesheet" href="/css/components/records.css">
+        <link rel="stylesheet" href="/css/pages/inicio.css">
+    </head>
+    <body class="welcome-page">
+        <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+        <header class="public-header">
+            <a class="brand" href="/">
+                <img src="/assets/icons/brand.png" alt="">
+                <span>SoberBrain</span>
+            </a>
+        </header>
+        <main id="main-content" class="welcome">
+            <section class="welcome-hero">
+                <img class="karen" src="/assets/karen/inicio.webp" alt="Karen sentada em uma poltrona">
+                <div>
+                    <h1>Vamos começar no seu ritmo?</h1>
+                    <p>Escolha o que quer acompanhar: humor, hábitos ou consumo. Se preferir, vá direto para nossa página inicial.</p>
+                    <div class="row welcome-actions">
+                        <button class="btn peach" id="questions" aria-controls="questionnaire" aria-expanded="false">Responder perguntas</button>
+                        <a href="/" class="btn ghost">Continuar sem responder</a>
+                    </div>
+                </div>
+            </section>
+            <section class="card stack" id="questionnaire" hidden>
+                <h2>O que você quer acompanhar?</h2>
+                <p class="notice">Escolha um assunto para abrir a ferramenta correspondente. Não é uma avaliação clínica e suas escolhas não serão gravadas.</p>
+                <form class="stack" id="welcome-form">
+                    <label class="choice">
+                        <input type="radio" name="interest" value="diario" required> Meu humor e minhas emoções</label>
+                    <label class="choice">
+                        <input type="radio" name="interest" value="metas"> Meus hábitos e objetivos</label>
+                    <label class="choice">
+                        <input type="radio" name="interest" value="consumo"> Minha relação com o consumo</label>
+                    <div class="row">
+                        <button class="btn peach">Continuar</button>
+                        <button class="btn ghost" type="button" id="skip">Voltar</button>
+                    </div>
+                </form>
+            </section>
+            <section class="welcome-benefits" aria-label="O que você encontra no Soberbrain">
+                <div class="benefit-grid" id="benefits">
+                </div>
+                <img class="karen" src="/assets/karen/metas.webp" alt="Karen celebrando uma conquista">
+            </section>
+        </main>
+        <footer class="footer public-footer" id="footer">
+        </footer>
+        <script type="module" src="/js/pages/inicio.js">
+        </script>
+    </body>
+</html>

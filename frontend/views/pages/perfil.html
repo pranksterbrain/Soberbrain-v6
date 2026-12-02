@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Perfil · Soberbrain</title>
+        <link rel="stylesheet" href="/css/core/base.css">
+        <link rel="stylesheet" href="/css/core/layout.css">
+        <link rel="stylesheet" href="/css/components/controls.css">
+        <link rel="stylesheet" href="/css/components/records.css">
+        <link rel="stylesheet" href="/css/components/oauth.css">
+        <link rel="stylesheet" href="/css/pages/perfil.css">
+    </head>
+    <body class="profile-page">
+        <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+        <div class="shell">
+            <header class="sidebar" id="sidebar">
+            </header>
+            <main id="main-content" class="main">
+                <header class="top" id="top">
+                </header>
+                <section class="hero">
+                    <div>
+                        <span class="eyebrow">Seu espaço, suas escolhas</span>
+                        <h1>O controle é seu.</h1>
+                        <p>Personalize seu perfil e gerencie seus dados com autonomia.</p>
+                    </div>
+                    <div class="art">
+                        <img class="karen" src="/assets/karen/perfil.webp" alt="Karen segurando um cartão de perfil protegido">
+                    </div>
+                </section>
+                <div class="grid section-head">
+                    <section class="card">
+                        <h2>Meu perfil</h2>
+                        <form class="stack quick" id="profile-form">
+                            <label>Nome<input name="nome" maxlength="60" required>
+                            </label>
+                            <label>E-mail<input name="email" type="email" disabled>
+                            </label>
+                            <button class="btn peach">Salvar alterações</button>
+                            <p class="error" id="error" role="alert">
+                            </p>
+                        </form>
+                        <section class="stack quick" id="social-connections" hidden aria-label="Métodos de login">
+                            <h3>Contas conectadas</h3>
+                            <p class="notice">Vincule outro método de login à sua conta sem perder registros.</p>
+                            <form action="/api/auth/google/link" method="post" id="connect-google" hidden>
+                                <button class="btn ghost" type="submit">Vincular Google</button>
+                            </form>
+                            <form action="/api/auth/discord/link" method="post" id="connect-discord" hidden>
+                                <button class="btn ghost" type="submit">Vincular Discord</button>
+                            </form>
+                            <p class="notice" id="connected-list" hidden>
+                            </p>
+                            <p class="notice" id="oauth-message" role="status" aria-live="polite">
+                            </p>
+                        </section>
+                    </section>
+                    <section class="card stack">
+                        <h2>Preferências</h2>
+                        <p class="notice">Escolha uma experiência confortável para você.</p>
+                        <form class="stack" id="preferences-form">
+                            <label>Aparência<select name="tema">
+                                    <option value="claro">Claro · original</option>
+                                    <option value="contraste">Claro · contraste reforçado</option>
+                                </select>
+                            </label>
+                            <label class="choice">
+                                <input type="checkbox" name="lembrete"> Lembrar de registrar meu dia</label>
+                            <label id="reminder-field" hidden>Horário do lembrete<input type="time" name="lembrete_hora" value="20:00" disabled>
+                            </label>
+                            <p class="notice">O lembrete aparece somente enquanto o Soberbrain estiver aberto. Você pode desligá-lo quando quiser.</p>
+                            <button class="btn peach" type="submit" disabled>Salvar preferências</button>
+                            <p id="preferences-error" class="error" role="alert">
+                            </p>
+                        </form>
+                    </section>
+                    <section class="card stack privacy-card">
+                        <h2>Privacidade e dados</h2>
+                        <p class="notice">Os registros ficam no banco desta instalação. Exporte ou exclua seus dados a qualquer momento.</p>
+                        <button class="btn ghost" id="export">Exportar meus dados (JSON)</button>
+                        <a class="btn ghost" href="/pages/privacidade.html">Privacidade e termos</a>
+                        <button class="btn ghost" id="signout">Sair da conta</button>
+                        <button class="btn danger" id="delete">Excluir conta e registros</button>
+                    </section>
+                </div>
+            </main>
+            <footer class="footer" id="footer">
+            </footer>
+        </div>
+        <div class="toast" id="toast" role="status" hidden>
+        </div>
+        <script type="module" src="/js/pages/perfil.js">
+        </script>
+    </body>
+</html>

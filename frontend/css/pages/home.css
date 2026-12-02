@@ -1,0 +1,202 @@
+/* ========================================
+   1. HOME — ESTRUTURA PRINCIPAL
+======================================== */
+
+.home-hero {
+     min-height: clamp(340px, 43vw, 530px);
+     padding: 8px 0 30px;
+ 
+     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+     align-items: center;
+     gap: 0;
+ }
+ 
+ .home-copy {
+     position: relative;
+     z-index: 1;
+ 
+     padding-bottom: 20px;
+ }
+ 
+ 
+ /* ========================================
+    2. HOME — SAUDAÇÃO E TIPOGRAFIA
+ ======================================== */
+ 
+ .home-copy .greeting {
+     max-width: none;
+     margin: 0 0 3px;
+ 
+     font-size: clamp(1.7rem, 3.6vw, 3rem);
+     font-weight: 400;
+     line-height: 1.2;
+     color: var(--tinta);
+ }
+ 
+ .home-copy h1 {
+     margin: 0 0 22px;
+ 
+     font-size: clamp(2.1rem, 4.8vw, 4.15rem);
+     line-height: 1.04;
+     letter-spacing: -0.045em;
+ }
+ 
+ 
+ /* ========================================
+    3. HOME — MASCOTE KAREN
+ ======================================== */
+ 
+ .home-art {
+     min-width: 0;
+     align-self: end;
+ }
+ 
+ .home-art .karen {
+     width: 100%;
+     height: clamp(300px, 39vw, 510px);
+ 
+     object-position: center bottom;
+ }
+ 
+ 
+ /* ========================================
+    4. HOME — SELEÇÃO DE HUMORES
+ ======================================== */
+ 
+ .home-moods {
+     width: min(100%, 600px);
+     margin-bottom: 17px;
+ 
+     gap: 7px;
+ }
+ 
+ .home-moods .mood {
+     max-width: 110px;
+     padding: 3px;
+ 
+     flex: 1;
+ 
+     border-radius: 16px;
+ }
+ 
+ .home-moods .mood img {
+     width: 100%;
+     max-width: 96px;
+ }
+ 
+ .home-moods .mood small {
+     font-size: 0.72rem;
+ }
+ 
+ 
+ /* ========================================
+    5. HOME — BOTÕES E LINKS
+ ======================================== */
+ 
+ .home-cta {
+     width: min(90%, 480px);
+     min-height: 56px;
+ 
+     margin: 0 auto 0 3%;
+     padding: 14px 20px;
+ 
+     border-width: 1.5px;
+ 
+     font-size: clamp(1.05rem, 2.1vw, 1.5rem);
+     color: var(--pessego-tinta) !important;
+ }
+ 
+ .quick-link {
+     font-size: 0.86rem;
+     color: var(--secundario);
+ 
+     text-decoration: underline;
+     text-underline-offset: 4px;
+ }
+ 
+ .home-copy > .quick-link {
+     display: block;
+ 
+     width: max-content;
+     max-width: 100%;
+     margin: 14px 0 0 3%;
+ }
+ 
+ 
+ /* ========================================
+    6. HOME — RESUMO E ESTATÍSTICAS
+ ======================================== */
+ 
+ .home-summary {
+     margin: 0 0 6px;
+ }
+ 
+ .home-stats {
+     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+     grid-template-rows: 1fr 1fr;
+     gap: 16px;
+ }
+ 
+ 
+ /* Cartões de resumo */
+ 
+ .home-stats .card {
+     min-height: 124px;
+     padding: 24px 30px;
+ 
+     border-radius: 30px;
+ 
+     transition: transform 0.2s, border-color 0.2s;
+ }
+ 
+ .home-stats .card:hover {
+     transform: translateY(-3px);
+     border-color: var(--foco);
+ }
+ 
+ 
+ /* Cartão principal */
+ 
+ .home-stats .summary-primary {
+     min-height: 260px;
+ 
+     grid-row: span 2;
+     align-content: center;
+ }
+ 
+ 
+ /* Informações dos cartões */
+ 
+ .home-stats .stat {
+     font-size: clamp(2rem, 4vw, 3.2rem);
+     line-height: 1;
+ }
+ 
+ .home-stats p {
+     font-size: 0.9rem;
+     color: var(--secundario);
+ }
+ 
+ 
+/* 7. RESPONSIVIDADE */
+@media (max-width: 850px) {
+    .home-hero { min-height: 300px; }
+    .home-copy h1 { font-size: clamp(2rem, 5.4vw, 3.1rem); }
+    .home-art .karen { height: clamp(240px, 40vw, 340px); }
+}
+@media (max-width: 550px) {
+    .home-hero { min-height: 0; padding-bottom: 10px; grid-template-columns: 1fr; gap: 5px; }
+    .home-copy { padding: 0; }
+    .home-copy .greeting { font-size: 1.5rem; }
+    .home-copy h1 { font-size: clamp(1.9rem, 8vw, 2.7rem); margin-bottom: 15px; }
+    .desktop-break { display: none; }
+    .home-moods { margin-bottom: 12px; }
+    .home-moods .mood img { max-width: 65px; }
+    .home-cta { width: 100%; margin: 0; min-height: 48px; }
+    .home-copy > .quick-link { margin: 10px 0 0; }
+    .home-art .karen { height: 220px; }
+    .home-stats { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .home-stats .summary-primary { grid-row: auto; min-height: 160px; }
+    .home-stats .card { padding: 20px; min-height: 110px; }
+    .home-summary .section-head { margin-top: 12px; }
+}

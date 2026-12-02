@@ -1,0 +1,182 @@
+ /* ========================================
+    7. ESTRUTURA DAS PÁGINAS PÚBLICAS
+ ======================================== */
+ 
+ .welcome-page {
+     min-height: 100vh;
+ 
+     display: flex;
+     flex-direction: column;
+ }
+ 
+ 
+ /* ========================================
+    8. BOAS-VINDAS — ESTRUTURA PRINCIPAL
+ ======================================== */
+ 
+ .welcome {
+     width: min(calc(100% - 2 * var(--gutter)), var(--content));
+ 
+     margin: 0 auto;
+     padding: 28px 0 65px;
+ }
+ 
+ .welcome-hero {
+     display: grid;
+     grid-template-columns: minmax(125px, 25%) minmax(0, 1fr);
+     align-items: center;
+     gap: clamp(15px, 4vw, 55px);
+ }
+ 
+ 
+ /* Mascote Karen */
+ 
+ .welcome-hero > .karen {
+     width: 100%;
+     height: clamp(180px, 27vw, 350px);
+ }
+ 
+ 
+ /* Tipografia */
+ 
+ .welcome-hero h1 {
+     margin: 0 0 8px;
+ 
+     font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+ }
+ 
+ .welcome-hero p {
+     max-width: 790px;
+ 
+     font-size: clamp(1rem, 1.9vw, 1.5rem);
+     line-height: 1.35;
+ }
+ 
+ 
+ /* ========================================
+    9. BOAS-VINDAS — BOTÕES DE AÇÃO
+ ======================================== */
+ 
+ .welcome-actions {
+     margin-top: 24px;
+ 
+     gap: 14px;
+ }
+ 
+ .welcome-actions .btn {
+     min-height: 48px;
+     padding: 14px 24px;
+ 
+     border-width: 1.5px;
+ 
+     font-size: 1.05rem;
+ }
+ 
+ 
+ /* ========================================
+    10. BOAS-VINDAS — BENEFÍCIOS
+ ======================================== */
+ 
+ .welcome-benefits {
+     margin-top: 60px;
+ 
+     display: grid;
+     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+     align-items: center;
+     gap: 35px;
+ }
+ 
+ 
+ /* Mascote de apresentação */
+ 
+ .welcome-benefits > .karen {
+     width: 100%;
+     height: clamp(250px, 41vw, 520px);
+ }
+ 
+ 
+ /* Distribuição dos benefícios */
+ 
+ .benefit-grid {
+     display: grid;
+     grid-template-columns: repeat(3, minmax(0, 1fr));
+     align-items: start;
+     gap: 16px;
+ }
+ 
+ 
+ /* Cartões individuais */
+ 
+ .benefit {
+     padding: 12px;
+ 
+     display: grid;
+     gap: 9px;
+ 
+     background: var(--papel);
+     border: 1px solid var(--linha);
+     border-radius: 16px;
+ 
+     text-align: center;
+ 
+     transition: transform 0.2s;
+ }
+ 
+ .benefit:hover {
+     transform: translateY(-3px);
+ }
+ 
+ 
+ /* Ilustrações e descrições */
+ 
+ .benefit img {
+     width: 100%;
+     aspect-ratio: 1.3;
+ 
+     object-fit: contain;
+     mix-blend-mode: multiply;
+ }
+ 
+ .benefit p {
+     font-size: 0.82rem;
+     font-weight: 600;
+     line-height: 1.35;
+ }
+ 
+ 
+ /* Posicionamento assimétrico dos cartões */
+ 
+ .benefit:nth-child(1),
+ .benefit:nth-child(4) {
+     transform: translateY(22px);
+ }
+ 
+ .benefit:nth-child(3) {
+     transform: translateY(45px);
+ }
+ 
+ 
+ /* ========================================
+    11. QUESTIONÁRIO INICIAL
+ ======================================== */
+ 
+ #questionnaire {
+     max-width: 680px;
+     margin: 30px auto 0;
+ }
+ 
+ 
+/* RESPONSIVIDADE */
+@media (max-width: 850px) {
+    .welcome-benefits { gap: 18px; }
+    .benefit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .benefit:nth-child(n) { transform: none; }
+}
+@media (max-width: 550px) {
+    .welcome-hero { grid-template-columns: 1fr; gap: 10px; }
+    .welcome-hero > .karen { height: 200px; order: 2; }
+    .welcome-actions { flex-direction: column; align-items: stretch; }
+    .welcome-benefits { grid-template-columns: 1fr; margin-top: 24px; gap: 15px; }
+    .welcome-benefits > .karen { height: 230px; }
+    .welcome { padding-bottom: 30px; }
+}

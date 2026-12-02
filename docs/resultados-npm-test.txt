@@ -1,0 +1,34 @@
+
+> soberbrain@6.0.0 test
+> node --test tests/progresso.test.js tests/migracao-unit.test.js tests/api.test.js tests/diario.test.js tests/persistencia.test.js tests/migracao.test.js tests/oauth.test.js tests/oauth-config.test.js tests/mvc.test.js tests/frontend-contract.test.js
+
+✔ API: cadastro, CRUD, isolamento, conclusão e novo consumo (916.917234ms)
+✔ Calendário: favoritos por usuário, edição, exclusão individual e persistência (622.338003ms)
+✔ Diário múltiplo: CRUD, validação, metas independentes e privacidade (990.834373ms)
+✔ Views possuem recursos válidos, IDs únicos e módulos externos (4.127535ms)
+✔ Variáveis CSS centralizadas e importações de módulos existentes (5.733974ms)
+✔ Leitura SQLite sem modificar arquivo (3.0) (114.41527ms)
+✔ Leitura SQLite sem modificar arquivo (3.1) (51.930085ms)
+✔ Conferência da migração diferencia tipos, valores e quantidade de linhas (0.292131ms)
+✔ Migração SQLite para MySQL: contas, IDs, diário, histórico e proteção de destino (1017.907857ms)
+✔ MVC: preferências privadas, resumo, filtro mensal e exportação (811.115778ms)
+✔ MVC: proteção de views, rotas, origem e arquivos públicos (287.330981ms)
+✔ Configurador local: .env preservado, proteção de origem e criação da tabela no MySQL (531.334572ms)
+✔ OAuth Google e Discord: estado, PKCE, sessão, cadastro e vínculo sem duplicar contas (876.386514ms)
+✔ MySQL/MariaDB: persistência entre processos, rollback e exclusão em cascata (756.904618ms)
+✔ cinco marcos, dia zero e conclusão (4.823622ms)
+✔ consumo de outra substância não altera a sequência (0.458185ms)
+✔ novo uso reinicia só a sequência; vontade não reinicia (0.220304ms)
+✔ dias sem registro não viram dias confirmados (0.437255ms)
+✔ metas curtas têm cinco marcos, inclusive datas coincidentes (0.273333ms)
+✔ redução exige registros explícitos de todos os dias e deduplica (0.321314ms)
+✔ bem-estar conta dias distintos no período (0.214185ms)
+✔ datas civis e virada de mês (0.155549ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1730.165529
