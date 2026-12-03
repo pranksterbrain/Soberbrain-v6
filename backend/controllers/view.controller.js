@@ -15,7 +15,8 @@ const mime = {
     '.svg': 'image/svg+xml',
     '.png': 'image/png',
     '.webp': 'image/webp',
-    '.ico': 'image/x-icon'
+    '.ico': 'image/x-icon',
+    '.webmanifest': 'application/manifest+json; charset=utf-8'
 };
 
 async function serve(req, res, relative, immutable = false) {
@@ -60,4 +61,9 @@ function assets(req, res, urlPath) {
     return serve(req, res, relative, relative.startsWith('assets/'));
 }
 
-module.exports = { render, assets };
+/* Manifesto público, sem autenticação, usado pelo Bubblewrap. */
+function manifest(req, res) {
+    return serve(req, res, 'pwa/manifest.webmanifest');
+}
+
+module.exports = { render, assets, manifest };

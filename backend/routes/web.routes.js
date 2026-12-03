@@ -22,6 +22,10 @@ const pages = {
 const publicPages = new Set(['/login.html', '/pages/inicio.html', '/pages/privacidade.html']);
 
 function dispatch(req, res, path) {
+    // Endereço fixo, sem acesso genérico a arquivos privados.
+    if (path === '/manifest.json' || path === '/manifest.webmanifest') {
+        return view.manifest(req, res);
+    }
     if (Object.hasOwn(pages, path)) {
         if (!['GET', 'HEAD'].includes(req.method)) {
             res.setHeader('Allow', 'GET, HEAD');
