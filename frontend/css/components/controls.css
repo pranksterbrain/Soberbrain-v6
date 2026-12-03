@@ -275,3 +275,33 @@ input[type="radio"], input[type="checkbox"] {
         font-size: 0.68rem;
     }
 }
+
+/* Identidade dos controles e estados — versão 6.1 */
+.btn { border-radius: 10px; min-height: 46px; transition: transform var(--motion-fast) var(--ease), background-color var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast); }
+.btn.peach { background: var(--pessego); border-color: var(--pessego-borda); box-shadow: 0 2px 0 #84595125; }
+.btn.ghost { border-color: var(--linha-controle); }
+.btn.sm { border-radius: 8px; }
+.icon-btn { background: var(--papel); border-color: var(--linha-campo); transition: background-color var(--motion-fast), color var(--motion-fast); }
+input:not([type="radio"]):not([type="checkbox"]), select, textarea { border-radius: 9px; transition: border-color var(--motion-fast), background-color var(--motion-fast); }
+input:not([type="radio"]):not([type="checkbox"]):focus, select:focus, textarea:focus { border-color: var(--foco); }
+label { line-height: 1.4; }
+.dialog { border-radius: 16px; }
+.tab { border-radius: 8px; background: var(--papel); border-color: var(--linha-campo); }
+.tab[aria-pressed="true"] { color: var(--papel); background: var(--ameixa); border-color: var(--ameixa); }
+.toast { border: 1px solid var(--pessego); border-radius: 10px; }
+.mood { background-color: #fffdf94d; border: 1px solid #77628033; gap: 6px; min-height: 64px; transition: background-color var(--motion-fast), border-color var(--motion-fast); }
+.mood small { font-weight: 550; color: var(--tinta); }
+.mood[aria-pressed="true"] { background: var(--papel); border-color: var(--ameixa); box-shadow: inset 0 -3px 0 var(--ameixa); }
+.mood[aria-pressed="true"] small { color: var(--ameixa); font-weight: 750; }
+.mood:not(:disabled):hover { background-color: var(--papel); }
+.mood:hover img { transform: none; }
+@media (hover: hover) {
+    .mood:not(:disabled):hover img { transform: translateY(-2px); }
+    .tab:not([aria-pressed="true"]):hover { background: var(--ameixa-clara); }
+}
+:root[data-theme="contraste"] .mood { border-color: var(--linha); }
+:root[data-theme="contraste"] .mood[aria-pressed="true"] { border-color: var(--ameixa); outline: 2px solid var(--ameixa); outline-offset: 1px; }
+@media (max-width: 550px) {
+    /* 16px evita zoom automático no iOS ao preencher campos. */
+    input:not([type="radio"]):not([type="checkbox"]), select, textarea { font-size: 16px; }
+}

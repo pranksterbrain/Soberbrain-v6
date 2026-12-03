@@ -1,202 +1,129 @@
-/* ========================================
-   1. HOME — ESTRUTURA PRINCIPAL
-======================================== */
-
-.home-hero {
-     min-height: clamp(340px, 43vw, 530px);
-     padding: 8px 0 30px;
- 
-     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-     align-items: center;
-     gap: 0;
- }
- 
- .home-copy {
-     position: relative;
-     z-index: 1;
- 
-     padding-bottom: 20px;
- }
- 
- 
- /* ========================================
-    2. HOME — SAUDAÇÃO E TIPOGRAFIA
- ======================================== */
- 
- .home-copy .greeting {
-     max-width: none;
-     margin: 0 0 3px;
- 
-     font-size: clamp(1.7rem, 3.6vw, 3rem);
-     font-weight: 400;
-     line-height: 1.2;
-     color: var(--tinta);
- }
- 
- .home-copy h1 {
-     margin: 0 0 22px;
- 
-     font-size: clamp(2.1rem, 4.8vw, 4.15rem);
-     line-height: 1.04;
-     letter-spacing: -0.045em;
- }
- 
- 
- /* ========================================
-    3. HOME — MASCOTE KAREN
- ======================================== */
- 
- .home-art {
-     min-width: 0;
-     align-self: end;
- }
- 
- .home-art .karen {
-     width: 100%;
-     height: clamp(300px, 39vw, 510px);
- 
-     object-position: center bottom;
- }
- 
- 
- /* ========================================
-    4. HOME — SELEÇÃO DE HUMORES
- ======================================== */
- 
- .home-moods {
-     width: min(100%, 600px);
-     margin-bottom: 17px;
- 
-     gap: 7px;
- }
- 
- .home-moods .mood {
-     max-width: 110px;
-     padding: 3px;
- 
-     flex: 1;
- 
-     border-radius: 16px;
- }
- 
- .home-moods .mood img {
-     width: 100%;
-     max-width: 96px;
- }
- 
- .home-moods .mood small {
-     font-size: 0.72rem;
- }
- 
- 
- /* ========================================
-    5. HOME — BOTÕES E LINKS
- ======================================== */
- 
- .home-cta {
-     width: min(90%, 480px);
-     min-height: 56px;
- 
-     margin: 0 auto 0 3%;
-     padding: 14px 20px;
- 
-     border-width: 1.5px;
- 
-     font-size: clamp(1.05rem, 2.1vw, 1.5rem);
-     color: var(--pessego-tinta) !important;
- }
- 
- .quick-link {
-     font-size: 0.86rem;
-     color: var(--secundario);
- 
-     text-decoration: underline;
-     text-underline-offset: 4px;
- }
- 
- .home-copy > .quick-link {
-     display: block;
- 
-     width: max-content;
-     max-width: 100%;
-     margin: 14px 0 0 3%;
- }
- 
- 
- /* ========================================
-    6. HOME — RESUMO E ESTATÍSTICAS
- ======================================== */
- 
- .home-summary {
-     margin: 0 0 6px;
- }
- 
- .home-stats {
-     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-     grid-template-rows: 1fr 1fr;
-     gap: 16px;
- }
- 
- 
- /* Cartões de resumo */
- 
- .home-stats .card {
-     min-height: 124px;
-     padding: 24px 30px;
- 
-     border-radius: 30px;
- 
-     transition: transform 0.2s, border-color 0.2s;
- }
- 
- .home-stats .card:hover {
-     transform: translateY(-3px);
-     border-color: var(--foco);
- }
- 
- 
- /* Cartão principal */
- 
- .home-stats .summary-primary {
-     min-height: 260px;
- 
-     grid-row: span 2;
-     align-content: center;
- }
- 
- 
- /* Informações dos cartões */
- 
- .home-stats .stat {
-     font-size: clamp(2rem, 4vw, 3.2rem);
-     line-height: 1;
- }
- 
- .home-stats p {
-     font-size: 0.9rem;
-     color: var(--secundario);
- }
- 
- 
-/* 7. RESPONSIVIDADE */
+/* Início — leitura rápida, emoção e resumo, sem exigir um registro. */
+.home-hero { min-height: 420px; padding: 32px clamp(24px, 4vw, 48px); grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 22px; }
+.home-copy { position: relative; z-index: 1; padding: 6px 0; }
+.home-copy .greeting { margin: 16px 0 4px; color: var(--hero-ink); font-size: 1.05rem; font-weight: 550; }
+.home-copy h1 { max-width: 16ch; margin: 0 0 12px; font-size: clamp(2.55rem, 5.2vw, 4.55rem); letter-spacing: -.055em; line-height: .99; }
+.home-copy h1 em { color: var(--hero-ink); font-weight: 400; }
+.home-copy .home-intro { margin-bottom: 18px; font-size: .94rem; max-width: 47ch; }
+.home-art { align-self: stretch; }
+.home-art .karen { width: 100%; height: clamp(340px, 36vw, 460px); object-position: center bottom; }
+.home-art::before { height: 94%; width: 95%; border-radius: 49% 49% 90px 18px; }
+.home-art::after { height: 87%; width: 83%; border-radius: 50% 50% 78px 14px; }
+.home-moods { width: min(100%, 466px); margin-bottom: 18px; gap: 7px; }
+.home-moods .mood { padding: 8px 3px 6px; border-radius: 12px; }
+.home-moods .mood img { max-width: 64px; }
+.home-moods .mood small { font-size: .74rem; color: var(--tinta); }
+.home-cta { min-height: 48px; width: min(100%, 325px); justify-content: space-between; font-size: .97rem; }
+.home-cta span { font-size: 1.2rem; }
+.quick-link { color: var(--hero-ink); font-size: .84rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.home-copy > .quick-link { display: block; width: max-content; max-width: 100%; margin-top: 12px; }
+.home-note { margin-top: 13px; display: flex; align-items: center; gap: 12px; padding: 13px 16px; background: var(--papel); border: 1px solid var(--linha); border-radius: 10px; }
+.note-index { color: var(--ameixa); font-size: 1.6rem; line-height: 1; flex: none; }
+.home-note p { flex: 1; font-family: var(--font-title); font-size: 1.04rem; letter-spacing: -.015em; }
+.note-signature { font-size: .72rem; color: var(--secundario); white-space: nowrap; }
+.home-summary .section-head { margin-top: 30px; }
+.home-summary .section-head h2 { margin-top: 3px; }
+.home-stats { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 12px; }
+.home-stats .card { min-height: 140px; padding: 19px 22px; border-radius: 16px; align-content: start; gap: 9px; transition: transform var(--motion-fast) var(--ease), border-color var(--motion-fast); }
+.home-stats .summary-primary { min-height: 292px; grid-row: span 2; background: var(--salvia); border-color: #b9c8b2; align-content: space-between; }
+.home-stats .card:nth-child(2) { background: var(--azul-po); border-color: #becddc; }
+.home-stats .card:nth-child(3) { background: var(--argila); border-color: #d8b7aa; }
+.home-stats .summary-head { display: flex; align-items: center; min-width: 0; gap: 9px; }
+.summary-icon { display: grid; place-items: center; width: 35px; height: 35px; flex: none; border-radius: 9px; background: #ffffff70; color: var(--escuro); }
+.summary-head small { font-size: .83rem; font-weight: 650; color: var(--tinta); }
+.summary-arrow { margin-left: auto; font-size: 1.3rem; color: var(--secundario); }
+.home-stats .stat { font-weight: 650; font-size: clamp(2.6rem, 4vw, 4rem); font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -.075em; }
+.home-stats .summary-primary .stat { font-size: clamp(3.7rem, 6.6vw, 6rem); }
+.home-stats h2 { font-family: var(--font-title); font-weight: 400; font-size: 1.65rem; }
+.home-stats p { font-size: .84rem; color: var(--secundario); }
+@media (hover: hover) { .home-stats .card:hover { transform: translateY(-3px); border-color: var(--ameixa); } }
 @media (max-width: 850px) {
-    .home-hero { min-height: 300px; }
-    .home-copy h1 { font-size: clamp(2rem, 5.4vw, 3.1rem); }
-    .home-art .karen { height: clamp(240px, 40vw, 340px); }
+    .home-hero { min-height: 320px; grid-template-columns: minmax(0, 1.6fr) minmax(0, .85fr); }
+    .home-copy h1 { font-size: clamp(2.3rem, 5.8vw, 3.5rem); }
+    .home-art .karen { height: clamp(270px, 43vw, 380px); }
 }
-@media (max-width: 550px) {
-    .home-hero { min-height: 0; padding-bottom: 10px; grid-template-columns: 1fr; gap: 5px; }
+@media (max-width: 640px) {
+    .home-hero { grid-template-columns: 1fr; min-height: 0; padding: 20px 16px 15px; gap: 14px; }
     .home-copy { padding: 0; }
-    .home-copy .greeting { font-size: 1.5rem; }
-    .home-copy h1 { font-size: clamp(1.9rem, 8vw, 2.7rem); margin-bottom: 15px; }
-    .desktop-break { display: none; }
-    .home-moods { margin-bottom: 12px; }
-    .home-moods .mood img { max-width: 65px; }
-    .home-cta { width: 100%; margin: 0; min-height: 48px; }
-    .home-copy > .quick-link { margin: 10px 0 0; }
-    .home-art .karen { height: 220px; }
+    .home-copy .greeting { margin-top: 12px; font-size: .92rem; }
+    .home-copy h1 { font-size: clamp(2.45rem, 10vw, 3.6rem); max-width: 15ch; margin-bottom: 9px; }
+    .home-copy .home-intro { font-size: .84rem; margin-bottom: 14px; }
+    .home-moods { width: 100%; gap: 4px; margin-bottom: 12px; }
+    .home-moods .mood { padding: 6px 1px 5px; }
+    .home-moods .mood img { max-width: 51px; }
+    .home-moods .mood small { font-size: .68rem; line-height: 1.2; }
+    .home-cta { width: 100%; }
+    .home-art { max-width: 260px; width: 100%; justify-self: center; }
+    .home-art .karen { height: 200px; }
+    .home-art::before { border-radius: 49% 49% 30px 12px; }
+    .home-art::after { border-radius: 50% 50% 24px 10px; }
+    .home-note { flex-wrap: wrap; gap: 8px; }
+    .home-note p { min-width: 70%; font-size: .98rem; }
+    .note-signature { margin-left: auto; }
     .home-stats { grid-template-columns: 1fr; grid-template-rows: auto; }
-    .home-stats .summary-primary { grid-row: auto; min-height: 160px; }
-    .home-stats .card { padding: 20px; min-height: 110px; }
-    .home-summary .section-head { margin-top: 12px; }
+    .home-stats .summary-primary { grid-row: auto; min-height: 180px; }
+    .home-stats .card { padding: 16px; min-height: 124px; }
+    .home-stats .summary-primary .stat { font-size: 3.5rem; }
+}
+
+/* Emoções em movimento: cinco gestos de personalidade.
+   A animação atua apenas no PNG, sem redimensionar o botão ou o grid. */
+.home-moods .mood img { transform-origin: 50% 62%; }
+.home-moods .mood[data-mood="1"] { --emotion-motion: humor-muito-bem; --emotion-duration: 880ms; }
+.home-moods .mood[data-mood="2"] { --emotion-motion: humor-bem; --emotion-duration: 720ms; }
+.home-moods .mood[data-mood="3"] { --emotion-motion: humor-neutro; --emotion-duration: 760ms; }
+.home-moods .mood[data-mood="4"] { --emotion-motion: humor-mal; --emotion-duration: 760ms; }
+.home-moods .mood[data-mood="5"] { --emotion-motion: humor-muito-mal; --emotion-duration: 820ms; }
+
+/* Substitui, somente na Home, a animação genérica de seleção. */
+.home-moods .mood[aria-pressed="true"] img { animation: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .home-moods .mood.mood-react img {
+        animation: var(--emotion-motion) var(--emotion-duration) cubic-bezier(.25,.8,.35,1);
+    }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .home-moods .mood:not(:disabled):hover img {
+        animation: var(--emotion-motion) var(--emotion-duration) cubic-bezier(.25,.8,.35,1);
+    }
+}
+
+/* Muito bem — o salto tem antecipação, dois impulsos e aterrissagem. */
+@keyframes humor-muito-bem {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    13% { transform: translateY(2px) scale(1.06,.91); }
+    32% { transform: translateY(-9px) rotate(-8deg) scale(1.12,1.14); }
+    48% { transform: translateY(1px) rotate(5deg) scale(1.08,.95); }
+    66% { transform: translateY(-5px) rotate(-4deg) scale(1.06,1.09); }
+    83% { transform: translateY(1px) rotate(2deg) scale(1.025,.98); }
+}
+/* Bem — balanço alegre, com uma leve expansão. */
+@keyframes humor-bem {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    23% { transform: translateY(-4px) rotate(-9deg) scale(1.10); }
+    50% { transform: translateY(-3px) rotate(8deg) scale(1.12); }
+    76% { transform: translateY(-2px) rotate(-4deg) scale(1.05); }
+}
+/* Neutro — inclinação curiosa, pausa e retorno ao centro. */
+@keyframes humor-neutro {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    28%, 48% { transform: translateY(-3px) rotate(9deg) scale(1.09); }
+    70% { transform: translateY(-1px) rotate(-3deg) scale(1.03); }
+}
+/* Mal — gesto de recolhimento, sem agitação ou punição. */
+@keyframes humor-mal {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    30% { transform: translateY(4px) rotate(-9deg) scale(.95,.89); }
+    54% { transform: translateY(3px) rotate(-5deg) scale(.97,.94); }
+    78% { transform: translateY(-1px) rotate(2deg) scale(1.025,1.03); }
+}
+/* Muito mal — tremor breve e suave, seguido de acomodação. */
+@keyframes humor-muito-mal {
+    0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+    17% { transform: translateX(-4px) rotate(-6deg) scale(.96,.94); }
+    32% { transform: translateX(4px) rotate(5deg) scale(.96,.94); }
+    47% { transform: translateX(-3px) rotate(-4deg) scale(.98,.96); }
+    66% { transform: translateY(3px) rotate(2deg) scale(.98,.93); }
+    84% { transform: translateY(-1px) scale(1.02,1.03); }
 }

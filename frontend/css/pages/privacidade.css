@@ -11,3 +11,7 @@
     margin: 12px 0;
     max-width: 78ch;
 }
+
+.legal { border-top: 4px solid #ac96b6; }
+.legal h2:not(:first-child) { padding-top: 20px; border-top: 1px solid var(--linha); }
+.legal p { color: var(--secundario); line-height: 1.75; }

@@ -440,3 +440,20 @@
         gap: 4px;
     }
 }
+
+/* Evolução: superfícies azul-pó, leitura de dados e contraste de estados. */
+.calendar-layout { gap: 16px; }
+.calendar-layout > .card:first-child { border-top: 4px solid #8aa6c0; }
+.calendar-layout > .card:nth-child(2) { border-top: 4px solid #b9a5c1; }
+.calendar-layout > .card:nth-child(3) { background: #f3edf5; }
+.calendar-layout > .card:nth-child(4) { background: #f7e9e0; }
+.calendar-layout > .card:nth-child(5) { background: #e9efe3; }
+#calendar .day { border-radius: 8px; }
+#calendar .day[data-mood]:not(.is-today) { background: color-mix(in srgb, var(--mood-background) 15%, var(--papel)); }
+#calendar .day:not(:disabled):active { transform: scale(.97); }
+#calendar > small { font-weight: 650; }
+.chart-row progress { height: 10px; border: 0; border-radius: 20px; overflow: hidden; }
+.chart-row progress::-webkit-progress-bar { background: #34283c12; border-radius: 20px; }
+.chart-row progress::-webkit-progress-value { background: var(--grafico-verde); border-radius: 20px; }
+.chart-row progress::-moz-progress-bar { background: var(--grafico-verde); border-radius: 20px; }
+@media (max-width: 550px) { .calendar-layout { gap: 12px; } #calendar .day { min-height: 52px; } }

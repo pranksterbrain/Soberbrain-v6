@@ -7,13 +7,14 @@ import { icon } from './icons.js';
 import { applyPreferences } from './preferences.js';
 
 const links = [
-    ['home', 'Home', '/'],
+    ['home', 'Início', '/'],
     ['diario', 'Diário', '/pages/diario.html'],
     ['calendario', 'Calendário', '/pages/calendario.html'],
     ['metas', 'Metas', '/pages/metas.html']
 ];
 
 const crumbs = {
+    home: 'Meu espaço',
     diario: 'Meu ritmo', calendario: 'Evolução', metas: 'Metas pessoais',
     perfil: 'Meu perfil', checkin: 'Check-in rápido', privacidade: 'Transparência'
 };
@@ -25,7 +26,7 @@ export function layout(page) {
         <div class="header-inner">
             <a class="brand" href="/">${logo}<span>SoberBrain</span></a>
             <nav class="nav" aria-label="Navegação principal">
-                ${links.map(([key, name, href]) => `<a href="${href}" ${key === page ? 'aria-current="page"' : ''}>${name}</a>`).join('')}
+                ${links.map(([key, name, href]) => `<a href="${href}" ${key === page ? 'aria-current="page"' : ''}>${icon(key)}<span>${name}</span></a>`).join('')}
             </nav>
             <div class="account">
                 <a href="/pages/perfil.html" class="profile-link" aria-label="Meu perfil" ${page === 'perfil' ? 'aria-current="page"' : ''}>
@@ -39,7 +40,7 @@ export function layout(page) {
     const date = new Intl.DateTimeFormat('pt-BR', {
         timeZone: 'America/Sao_Paulo', weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric'
     }).format(new Date());
-    top.innerHTML = `<span class="crumb">${esc(crumbs[page] || '')}</span>
+    top.innerHTML = `<span class="crumb"><span class="crumb-dot" aria-hidden="true"></span>${esc(crumbs[page] || '')}</span>
         <time class="date-label" datetime="${today()}">${esc(date.charAt(0).toUpperCase() + date.slice(1))}</time>`;
     renderFooter();
 

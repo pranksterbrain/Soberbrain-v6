@@ -383,7 +383,6 @@
  
      float: right;
  
-     animation: bob 4s ease-in-out infinite;
  }
  
  
@@ -521,3 +520,20 @@
      }
  
  }
+/* Metas: verde de crescimento, não de julgamento. */
+.metas-page .hero .karen { height: clamp(190px, 24vw, 286px); }
+.meta-overview { gap: 12px; }
+.metric { min-height: 100px; border-radius: 12px; padding: 15px 18px; align-content: space-between; background: var(--salvia); border-color: #b9cbb3; }
+.metric:nth-child(2) { background: var(--lavanda); border-color: #cbbbbf; }
+.metric:nth-child(3) { background: var(--azul-po); border-color: #b5c5d6; }
+.metric strong { font-size: clamp(1.85rem, 4vw, 2.7rem); font-variant-numeric: tabular-nums; line-height: 1; }
+.metric span { color: var(--tinta); font-weight: 550; }
+.item-meta { border-top: 3px solid #91ad94; border-radius: 16px; }
+.goal-icon { background: var(--salvia); color: var(--verde); border-radius: 12px; }
+.side-note { border-color: #b8c5af; border-radius: 16px 16px 16px 5px; }
+.side-note h3 { font-family: var(--font-title); font-size: 1.4rem; font-weight: 400; margin: 9px 0; }
+.side-note img { animation: none; }
+.counter div { border-radius: 9px; border: 1px solid #bdcfb9; }
+.progress-number, .counter strong { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .metric { padding: 11px 9px; min-height: 88px; } .metric span { font-size: .72rem; } .metric strong { font-size: 1.65rem; } }
+@media (max-width: 550px) { .metas-page .hero .karen { height: 160px; } }

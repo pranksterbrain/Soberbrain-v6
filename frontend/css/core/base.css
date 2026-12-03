@@ -4,80 +4,103 @@
 
 :root {
     /* Cores principais */
-    --fundo: #f3f3f3;
-    --papel: #fff;
-    --tinta: #181315;
-    --secundario: #635c5e;
-    --linha: #d6d2d2;
-    --escuro: #291f26;
+    --fundo: #f3efe9;
+    --papel: #fffdf9;
+    --tinta: #302533;
+    --secundario: #625661;
+    --linha: #dcd2d9;
+    --escuro: #34283c;
 
     /* Identidade visual */
-    --pessego: #e0ac9a;
-    --suave: #f4e7e1;
-    --foco: #714632;
+    --pessego: #e9b69f;
+    --suave: #f1e2da;
+    --foco: #69465d;
 
     /* Cores de estado */
-    --erro: #873128;
-    --verde: #486b59;
-    --verde-suave: #e5ede5;
+    --erro: #8a3434;
+    --verde: #3f604c;
+    --verde-suave: #e0e9dc;
 
     /* Paleta de emoções */
-    --humor-muito-bem: #9eb2a0;
-    --humor-bem: #b6bdb4;
+    --humor-muito-bem: #91ae96;
+    --humor-bem: #b3c1b4;
     --humor-neutro: #a9bdd2;
-    --humor-mal: #e2b6a1;
-    --humor-muito-mal: #d79384;
+    --humor-mal: #e4b29c;
+    --humor-muito-mal: #d9958b;
 
     /* Superfícies e destaques do Calendário */
     --fundo-calendario: #fffdfa;
     --humor-sem-registro: #f8f7f6;
-    --grafico-verde: #78967e;
-    --favorito: #936824;
-    --favorito-suave: #f6ecd7;
-    --erro-suave: #fff4ef;
+    --grafico-verde: #52785d;
+    --favorito: #825b19;
+    --favorito-suave: #f5e7c8;
+    --erro-suave: #fae9e4;
 
     /* Bordas e sombras */
-    --foco-visivel: #98634c;
-    --linha-tracejada: #c8bdb5;
-    --radius: 26px;
-    --shadow: none;
+    --foco-visivel: #6e4779;
+    --linha-tracejada: #b6a7b5;
+    --radius: 18px;
+    --shadow: 0 2px 0 #3d2e4210;
 
     /* Controles, estados e superfícies específicas */
-    --escuro-hover: #4d3d48;
-    --pessego-borda: #b78373;
-    --pessego-tinta: #382721;
-    --pessego-hover: #e8bcae;
-    --linha-controle: #777174;
-    --linha-campo: #d7cec7;
-    --erro-borda: #e5c9bf;
+    --escuro-hover: #54405c;
+    --pessego-borda: #ae7869;
+    --pessego-tinta: #412b32;
+    --pessego-hover: #f2c5b1;
+    --linha-controle: #8b798b;
+    --linha-campo: #9b8a9a;
+    --erro-borda: #d8a5a0;
     --sombra-dialogo: #241e2450;
     --fundo-dialogo: #29242666;
     --sombra-toast: #33283133;
-    --linha-calendario: #b6afb0;
-    --rodape-secundario: #e2dbe0;
-    --meta-fundo: #eee8e1;
-    --meta-tinta: #614f44;
-    --meta-atencao-fundo: #f7e4dc;
-    --meta-atencao-tinta: #854d38;
-    --meta-linha: #e4dcd6;
-    --meta-borda: #d8cec4;
-    --meta-marca: #75665d;
-    --meta-concluida: #94aa95;
-    --meta-proximo: #a8755d;
-    --meta-proximo-suave: #f3e2d7;
-    --meta-contador-fundo: #edf2e9;
-    --meta-contador-tinta: #3f5948;
-    --meta-barra: #e9e2db;
-    --meta-barra-valor: #87a28c;
-    --meta-lembrete: #e9ede3;
-    --diario-fundo: #f8f6f4;
-    --diario-borda: #dfd8d3;
-    --diario-borda-hover: #bba89f;
-    --diario-borda-selecionada: #96ab9a;
+    --linha-calendario: #c7c0cf;
+    --rodape-secundario: #d4c8da;
+    --meta-fundo: #eae3ed;
+    --meta-tinta: #5a4760;
+    --meta-atencao-fundo: #f6e1d7;
+    --meta-atencao-tinta: #82462f;
+    --meta-linha: #dae2d6;
+    --meta-borda: #a9b9a6;
+    --meta-marca: #506452;
+    --meta-concluida: #89a88c;
+    --meta-proximo: #6b526e;
+    --meta-proximo-suave: #e8ddea;
+    --meta-contador-fundo: #e5eddc;
+    --meta-contador-tinta: #35543d;
+    --meta-barra: #e5e8de;
+    --meta-barra-valor: #65896c;
+    --meta-lembrete: #dce8d7;
+    --diario-fundo: #f8efea;
+    --diario-borda: #b99d96;
+    --diario-borda-hover: #b38c83;
+    --diario-borda-selecionada: #789880;
+
+    /* Sistema editorial — identidade Soberbrain */
+    --ameixa: #553e5c;
+    --ameixa-clara: #e6dbea;
+    --lavanda: #e9deed;
+    --lavanda-profunda: #d1bdd8;
+    --areia: #f3efe9;
+    --argila: #efd4c5;
+    --salvia: #dbe6d3;
+    --azul-po: #dce7ef;
+    --hero-color: var(--lavanda);
+    --hero-stage: var(--lavanda-profunda);
+    --hero-ink: var(--ameixa);
+    --nav-text: #f6edf5;
+    --nav-muted: #d9cbdc;
+    --nav-active: #f2cab8;
+    --motion-fast: 160ms;
+    --motion-medium: 280ms;
+    --ease: cubic-bezier(.2,.75,.25,1);
+    --font-title: Georgia, 'Times New Roman', serif;
+    --font-body: Inter, 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
 
     /* Tipografia */
-    font-family: Inter, Segoe UI, Arial, sans-serif;
+    font-family: var(--font-body);
     font-size: 15px;
+    font-weight: 400;
+    color-scheme: light;
 
     /* Estilização global */
     color: var(--tinta);
@@ -130,13 +153,16 @@ textarea {
  ======================================== */
 
 h1 {
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  letter-spacing: -0.045em;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.3vw, 3.8rem);
+  letter-spacing: -0.047em;
   line-height: 1.07;
 }
 
 h2 {
-  font-size: 1.35rem;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 650;
   letter-spacing: -0.035em;
 }
 
@@ -347,4 +373,6 @@ p, h1, h2, h3, label {
     --foco: #603421;
     --foco-visivel: #603421;
     --diario-borda: #887b74;
+    --nav-muted: #f7edf7;
+    --shadow: none;
 }

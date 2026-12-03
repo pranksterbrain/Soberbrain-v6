@@ -3,14 +3,17 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="theme-color" content="#34283c">
+        <link rel="manifest" href="/manifest.json">
         <title>Início · Soberbrain</title>
         <link rel="stylesheet" href="/css/core/base.css">
         <link rel="stylesheet" href="/css/core/layout.css">
         <link rel="stylesheet" href="/css/components/controls.css">
         <link rel="stylesheet" href="/css/components/records.css">
         <link rel="stylesheet" href="/css/pages/home.css">
+        <link rel="stylesheet" href="/css/core/motion.css">
     </head>
-    <body>
+    <body class="home-page">
         <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
         <div class="shell">
             <header class="sidebar" id="sidebar">
@@ -20,22 +23,25 @@
                 </header>
                 <section class="hero home-hero">
                     <div class="home-copy">
+                        <span class="eyebrow home-kicker">Seu espaço, suas escolhas</span>
                         <p class="greeting">Olá, <span id="hello">você</span>
                         </p>
-                        <h1>Como você está se<br class="desktop-break"> sentindo hoje?</h1>
+                        <h1>Como você está se <em>sentindo hoje?</em></h1>
+                        <p class="home-intro">Não existe uma resposta certa. Escolha o que mais combina com você.</p>
                         <div class="moods home-moods" id="moods" aria-label="Escolha seu humor">
                         </div>
-                        <a class="btn peach home-cta" href="/pages/diario.html" id="start-diary">Conte do seu dia</a>
+                        <a class="btn peach home-cta" href="/pages/diario.html" id="start-diary">Registrar meu dia <span aria-hidden="true">↗</span></a>
                         <a class="quick-link" href="/pages/checkin.html">Fazer um check-in rápido →</a>
                     </div>
                     <div class="art home-art">
-                        <img class="karen" src="/assets/karen/home.webp" alt="Karen sentada com um tablet">
+                        <img class="karen" src="/assets/karen/home.webp" alt="Karen com uma cartola e uma bengala">
                     </div>
                 </section>
+                <div class="home-note"><span class="note-index" aria-hidden="true">✳</span><p>Seu progresso não precisa ser perfeito para ser importante.</p><span class="note-signature">— Soberbrain</span></div>
                 <section class="home-summary" aria-label="Resumo da sua jornada">
                     <div class="spread section-head">
-                        <h2>Um pouco da sua jornada</h2>
-                        <a class="quick-link" href="/pages/inicio.html">Conheça o Soberbrain →</a>
+                        <div><span class="eyebrow">Sua jornada</span><h2>Um pouco do seu caminho</h2></div>
+                        <a class="quick-link" href="/pages/calendario.html">Ver evolução <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="grid home-stats" id="home-stats" aria-live="polite">
                     </div>

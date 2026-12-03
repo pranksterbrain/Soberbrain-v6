@@ -1,0 +1,31 @@
+/* Motion — transições curtas e apenas nas ações relevantes.
+   Nenhuma animação permanente; sem bibliotecas, canvas ou filtros animados. */
+@keyframes page-arrive {
+    from { opacity: .72; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes karen-react {
+    35% { transform: translateY(-5px) rotate(-1.5deg); }
+    70% { transform: translateY(-1px) rotate(.6deg); }
+}
+@keyframes feedback-arrive {
+    from { opacity: .65; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .hero { animation: page-arrive var(--motion-medium) var(--ease) backwards; }
+    .dialog[open], .toast:not([hidden]) { animation: feedback-arrive 200ms var(--ease) backwards; }
+    .karen.react { animation: karen-react 500ms var(--ease); }
+    .home-stats .card { animation: page-arrive 240ms var(--ease) backwards; }
+    .home-stats .card:nth-child(2) { animation-delay: 35ms; }
+    .home-stats .card:nth-child(3) { animation-delay: 70ms; }
+    .mood[aria-pressed="true"] img { animation: page-arrive 160ms var(--ease) backwards; }
+}
+@media (hover: none) {
+    .btn:not(:disabled):hover, .oauth-button:not(:disabled):hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .btn:not(:disabled):hover, .btn:not(:disabled):active,
+    .mood:hover img, .home-stats .card:hover, #calendar .day:not(:disabled):active { transform: none; }
+}

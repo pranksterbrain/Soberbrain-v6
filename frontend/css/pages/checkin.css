@@ -1,0 +1,5 @@
+/* Check-in rápido: o formulário não disputa atenção com a ilustração. */
+.checkin-page .hero { margin-top: 0; }
+.checkin-page main > .card.quick { width: min(100%, 720px); align-self: center; border-top: 4px solid #bd8979; }
+.checkin-page main > .card.quick .btn { justify-self: stretch; }
+.checkin-page main > .card.quick > a { font-weight: 600; font-size: .88rem; text-decoration: underline; text-underline-offset: 4px; color: var(--foco); }

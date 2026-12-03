@@ -18,3 +18,11 @@
         width: 100%;
     }
 }
+
+.profile-page .grid > .card:first-child { border-top: 4px solid #ac96b6; }
+.profile-page .grid > .card:nth-child(2) { background: #f0e9f2; border-color: #d2c2d7; border-top: 4px solid #ac96b6; }
+.profile-page .privacy-card { background: #e6ede1; border-color: #bfcbb9; }
+.profile-page .privacy-card .btn { min-width: min(100%, 270px); background: var(--papel); }
+.profile-page .privacy-card .btn.ghost:not(:disabled):hover { background: var(--salvia); }
+.profile-page .privacy-card .btn.danger { background: var(--erro-suave); }
+.profile-page .privacy-card .btn.danger:not(:disabled):hover { background: var(--erro); }

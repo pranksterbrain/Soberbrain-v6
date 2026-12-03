@@ -51,7 +51,7 @@ form.onsubmit = event => {
     return submit(async () => {
         const data = Object.fromEntries(new FormData(form));
         await api(create ? 'cadastro' : 'login', 'POST', data);
-        location.assign(create ? '/pages/inicio.html' : '/');
+        location.assign('/');
     });
 };
 

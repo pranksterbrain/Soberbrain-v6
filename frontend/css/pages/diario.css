@@ -214,3 +214,26 @@
     margin: 0;
     border: 0;
 }
+
+/* Diário: ritmo editorial e seções bem delimitadas. */
+.diary-layout { margin-top: 20px; }
+.diary-hero .karen { height: clamp(190px, 23vw, 280px); }
+.diary-editor { border-top: 4px solid #b48072; box-shadow: var(--shadow); }
+.diary-heading h2 { font-family: var(--font-title); font-size: 2rem; font-weight: 400; }
+.diary-section { border-bottom-color: var(--diary-border); }
+.diary-section legend { color: var(--tinta); }
+.step-number { background: var(--argila); color: #754b43; border-radius: 8px; }
+.diary-page .substance-picker { background: #f0e0d7; border: 1px solid var(--diary-border); border-radius: 12px; }
+.substance-card { background: #fffdf9; border-radius: 12px; }
+.status-choice input:checked + span { background: var(--ameixa-clara); color: var(--ameixa); border-color: var(--ameixa); box-shadow: inset 0 -2px var(--ameixa); }
+.activity-chip span { border-radius: 8px; font-weight: 550; }
+.diary-note { background: var(--argila); border-color: #d2b3a4; border-radius: 16px 16px 16px 5px; }
+.diary-history { border-top: 4px solid #a5b79c; }
+.diary-history .record { font-size: .9rem; }
+.history-count { background: var(--salvia); color: var(--verde); }
+.diary-page .diary-save .btn { font-size: 1.03rem; }
+@media (max-width: 550px) {
+    .diary-hero .karen { height: 143px; }
+    .diary-layout { gap: 14px; margin-top: 14px; }
+    .diary-section .mood small { font-size: .63rem; }
+}
